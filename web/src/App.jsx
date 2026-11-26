@@ -4,6 +4,7 @@ import Landing from './pages/Landing.jsx'
 import Store from './pages/Store.jsx'
 import Item from './pages/Item.jsx'
 import Archive from './pages/Archive.jsx'
+import ArchiveView from './pages/ArchiveView.jsx'
 
 export default function App() {
   return (
@@ -14,6 +15,7 @@ export default function App() {
         <Route path="/store/:section" element={<Store />} />
         <Route path="/store/:section/:itemId" element={<Item />} />
         <Route path="/archive" element={<Archive />} />
+        <Route path="/archive/:itemId" element={<ArchiveView />} />
         <Route path="*" element={<Landing />} />
       </Routes>
     </CrtScreen>

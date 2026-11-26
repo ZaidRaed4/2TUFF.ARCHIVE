@@ -52,10 +52,41 @@
 }
 
 .tile-art {
+  position: relative;
   height: clamp(180px, 30vh, 300px);
   display: flex;
   align-items: center;
   justify-content: center;
+}
+
+.tile.is-sold .tile-art > :first-child {
+  filter: grayscale(0.7) brightness(0.8);
+}
+
+.tile-stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-14deg);
+  padding: 4px 16px 2px;
+  border: 5px solid #e8262e;
+  color: #e8262e;
+  background: rgba(255, 255, 255, 0.85);
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 38px;
+  letter-spacing: 0.06em;
+  box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.archive-title {
+  margin: 0;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 22px;
+  font-weight: 400;
+}
+
+.archive-grid {
+  padding-bottom: 70px;
 }
 
 .tile-name {
@@ -233,6 +264,15 @@
 
   .tile-price {
     font-size: 30px;
+  }
+
+  .tile-stamp {
+    font-size: 22px;
+    border-width: 3px;
+  }
+
+  .archive-title {
+    font-size: 16px;
   }
 
   .ticker {

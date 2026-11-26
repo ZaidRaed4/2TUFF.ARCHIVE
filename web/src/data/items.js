@@ -25,10 +25,23 @@ export const ITEMS = [
   { id: 'odd-001', section: 'odd-stuff', title: 'Thing', note: 'Works • rare', price: 1500, kind: 'device', platform: 'Misc', includes: 'Item only', condition: 'Works' },
   { id: 'odd-002', section: 'odd-stuff', title: 'Thing', note: 'Boxed', price: 3800, kind: 'device', platform: 'Misc', includes: 'Item, box', condition: 'Good' },
   { id: 'odd-003', section: 'odd-stuff', title: 'Thing', note: 'As is', price: 700, kind: 'device', platform: 'Misc', includes: 'Item only', condition: 'As is' },
+
+  { ...GAME, id: 'ps2-900', section: 'playstation', title: 'Game Title', note: 'PS2 • complete', price: 2900, kind: 'case', label: 'PlayStation 2', color: '#c8a025', model: 'ps2-dvd-case', platform: 'PS2', includes: 'Case, disc, manual', condition: 'Very good • disc tested', soldOn: '2026-11' },
+  { id: 'crd-900', section: 'cards', title: 'Card Name', note: 'Holo • near mint', price: 8500, kind: 'card', color: '#e0a05a', platform: 'Pokémon', includes: 'Card in sleeve', condition: 'Near mint', soldOn: '2026-10' },
+  { id: 'con-900', section: 'consoles', title: 'Handheld', note: 'Works • boxed', price: 11000, kind: 'device', platform: 'Handheld', includes: 'Console, box', condition: 'Good • tested', soldOn: '2026-10' },
+  { ...GAME, id: 'xbx-900', section: 'xbox', title: 'Game Title', note: 'Xbox • complete', price: 3500, kind: 'case', label: 'XBOX', color: '#3fa0c8', platform: 'Xbox', includes: 'Case, disc, manual', condition: 'Good • disc tested', soldOn: '2026-09' },
+  { ...GAME, id: 'psp-900', section: 'playstation', title: 'Game Title', note: 'PSP • complete', price: 1400, kind: 'case', label: 'PSP', color: '#8a3fc8', platform: 'PSP', includes: 'Case, UMD, manual', condition: 'Good • tested', soldOn: '2026-08' },
 ]
 
+const forSale = ITEMS.filter((item) => !item.soldOn)
+const archived = ITEMS.filter((item) => item.soldOn).sort((a, b) => b.soldOn.localeCompare(a.soldOn))
+
 export function itemsInSection(slug) {
-  return ITEMS.filter((item) => item.section === slug)
+  return forSale.filter((item) => item.section === slug)
+}
+
+export function archivedItems() {
+  return archived
 }
 
 export function findItem(id) {
@@ -36,7 +49,16 @@ export function findItem(id) {
 }
 
 export function neighborItem(item, step) {
-  const list = itemsInSection(item.section)
+  const list = item.soldOn ? archived : itemsInSection(item.section)
   const index = list.findIndex((entry) => entry.id === item.id)
   return list[(index + step + list.length) % list.length]
+}
+
+export function itemPath(item) {
+  return item.soldOn ? `/archive/${item.id}` : `/store/${item.section}/${item.id}`
+}
+
+export function soldLabel(item) {
+  const date = new Date(`${item.soldOn}-01T00:00:00`)
+  return new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric' }).format(date).toUpperCase()
 }

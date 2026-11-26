@@ -5,7 +5,7 @@ import Price from '../components/Price.jsx'
 import CaseViewer from '../viewer/CaseViewer.jsx'
 import { CASE_TEMPLATES } from '../viewer/caseTemplates.js'
 import { findSection } from '../data/sections.js'
-import { findItem, neighborItem } from '../data/items.js'
+import { findItem, itemPath, neighborItem } from '../data/items.js'
 import './store.css'
 import './item.css'
 
@@ -19,10 +19,9 @@ export default function Item() {
     const onKey = (event) => {
       if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
       if (event.altKey || event.ctrlKey || event.metaKey) return
-      const current = findItem(window.location.pathname.split('/')[3])
+      const current = findItem(window.location.pathname.split('/').pop())
       if (!current) return
-      const next = neighborItem(current, event.key === 'ArrowRight' ? 1 : -1)
-      navigate(`/store/${next.section}/${next.id}`)
+      navigate(itemPath(neighborItem(current, event.key === 'ArrowRight' ? 1 : -1)))
     }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
@@ -30,6 +29,7 @@ export default function Item() {
 
   if (!section) return <Navigate to="/store" replace />
   if (!item || item.section !== section.slug) return <Navigate to={`/store/${section.slug}`} replace />
+  if (item.soldOn) return <Navigate to={itemPath(item)} replace />
 
   const prev = neighborItem(item, -1)
   const next = neighborItem(item, 1)
@@ -76,8 +76,8 @@ export default function Item() {
 
       <nav className="item-nav glow-yellow">
         <Link to={`/store/${section.slug}`}>&larr; BACK</Link>
-        <Link to={`/store/${prev.section}/${prev.id}`}>&lsaquo; PREV</Link>
-        <Link to={`/store/${next.section}/${next.id}`}>NEXT &rsaquo;</Link>
+        <Link to={itemPath(prev)}>&lsaquo; PREV</Link>
+        <Link to={itemPath(next)}>NEXT &rsaquo;</Link>
       </nav>
     </div>
   )
