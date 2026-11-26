@@ -1,0 +1,164 @@
+.item-trail {
+  font-size: 18px;
+  letter-spacing: 0.02em;
+}
+
+.item-trail a {
+  text-decoration: none;
+}
+
+.item-trail a:hover {
+  color: var(--yellow);
+}
+
+.item-wrap {
+  flex: 1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+  gap: 34px;
+  align-items: center;
+  padding: 10px 60px 0 50px;
+}
+
+.item-stage {
+  position: relative;
+  height: min(62vh, 560px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.item-stage .viewer {
+  width: 100%;
+  height: 100%;
+}
+
+.item-stage .art-case {
+  width: 52%;
+  height: 92%;
+}
+
+.item-stage .art-card {
+  width: 46%;
+  height: 86%;
+}
+
+.item-stage .art-device {
+  width: 80%;
+  height: 56%;
+}
+
+.item-burst {
+  position: absolute;
+  top: 2%;
+  right: 4%;
+  width: 130px;
+  height: 130px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background: #e8262e;
+  color: #fff;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 17px;
+  line-height: 1;
+  transform: rotate(-10deg);
+  clip-path: polygon(50% 0, 61% 18%, 82% 8%, 80% 31%, 100% 38%, 85% 54%, 98% 72%, 76% 74%, 72% 96%, 54% 84%, 38% 100%, 32% 78%, 10% 86%, 15% 64%, 0 50%, 16% 38%, 8% 16%, 30% 20%, 40% 2%);
+  pointer-events: none;
+}
+
+.item-title {
+  margin: 0;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(30px, 3.6vw, 54px);
+  font-weight: 400;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.item-only {
+  margin: 10px 0 0;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 18px;
+}
+
+.item-price {
+  font-size: clamp(90px, 12vw, 180px);
+  margin: 6px 0;
+}
+
+.item-facts {
+  margin: 4px 0 16px;
+  font-size: 21px;
+  line-height: 1.35;
+}
+
+.item-hot {
+  display: inline-block;
+  padding: 10px 22px;
+  border: 4px solid #fff;
+  outline: 3px solid var(--ink);
+  background: linear-gradient(var(--blue), var(--blue-deep));
+  color: var(--yellow);
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(22px, 2.6vw, 38px);
+}
+
+.item-fine {
+  margin: 14px 0 0;
+  font-size: 15px;
+  opacity: 0.85;
+}
+
+.item-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 18px;
+  padding: 16px 34px 64px;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 16px;
+}
+
+.item-nav a {
+  text-decoration: none;
+}
+
+.item-nav a:hover {
+  color: #fff;
+}
+
+@media (max-width: 800px) {
+  .item-wrap {
+    grid-template-columns: 1fr;
+    gap: 18px;
+    padding: 6px 18px 0;
+  }
+
+  .item-stage {
+    height: 44vh;
+  }
+
+  .item-burst {
+    width: 96px;
+    height: 96px;
+    font-size: 14px;
+  }
+
+  .item-price {
+    font-size: 84px;
+  }
+
+  .item-facts {
+    font-size: 17px;
+  }
+
+  .item-trail {
+    font-size: 14px;
+  }
+
+  .item-nav {
+    justify-content: space-between;
+    padding: 16px 18px 64px;
+  }
+}

@@ -1,9 +1,10 @@
+import { Link } from 'react-router-dom'
 import ItemArt from './ItemArt.jsx'
 import Price from './Price.jsx'
 
 export default function ItemTile({ item }) {
   return (
-    <article className="tile">
+    <Link to={`/store/${item.section}/${item.id}`} className="tile">
       <div className="tile-art">
         <ItemArt item={item} />
       </div>
@@ -11,6 +12,6 @@ export default function ItemTile({ item }) {
       <p className="tile-note glow-white">{item.note}</p>
       <p className="tile-only glow-yellow">ONLY</p>
       <Price cents={item.price} className="tile-price glow-yellow" />
-    </article>
+    </Link>
   )
 }

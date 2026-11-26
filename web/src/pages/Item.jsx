@@ -1,0 +1,84 @@
+import { useEffect } from 'react'
+import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
+import ItemArt from '../components/ItemArt.jsx'
+import Price from '../components/Price.jsx'
+import CaseViewer from '../viewer/CaseViewer.jsx'
+import { CASE_TEMPLATES } from '../viewer/caseTemplates.js'
+import { findSection } from '../data/sections.js'
+import { findItem, neighborItem } from '../data/items.js'
+import './store.css'
+import './item.css'
+
+export default function Item() {
+  const { section: slug, itemId } = useParams()
+  const navigate = useNavigate()
+  const section = findSection(slug)
+  const item = findItem(itemId)
+
+  useEffect(() => {
+    const onKey = (event) => {
+      if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
+      if (event.altKey || event.ctrlKey || event.metaKey) return
+      const current = findItem(window.location.pathname.split('/')[3])
+      if (!current) return
+      const next = neighborItem(current, event.key === 'ArrowRight' ? 1 : -1)
+      navigate(`/store/${next.section}/${next.id}`)
+    }
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
+  }, [navigate])
+
+  if (!section) return <Navigate to="/store" replace />
+  if (!item || item.section !== section.slug) return <Navigate to={`/store/${section.slug}`} replace />
+
+  const prev = neighborItem(item, -1)
+  const next = neighborItem(item, 1)
+  const template = item.model && CASE_TEMPLATES[item.model]
+
+  return (
+    <div className="page item-page">
+      <header className="store-bar">
+        <Link to="/" className="site-logo glow-yellow">
+          2TUFF
+        </Link>
+        <nav className="item-trail glow-white">
+          <Link to={`/store/${section.slug}`}>STORE</Link>
+          <span> / </span>
+          <Link to={`/store/${section.slug}`}>
+            {section.number} {section.name.toUpperCase()}
+          </Link>
+          <span> / {item.platform.toUpperCase()}</span>
+        </nav>
+      </header>
+
+      <div className="item-wrap">
+        <div className="item-stage">
+          {template ? <CaseViewer key={item.id} template={template} /> : <ItemArt item={item} />}
+          <div className="item-burst">
+            1 OF
+            <br />1
+          </div>
+        </div>
+
+        <div className="item-info">
+          <h1 className="item-title glow-white">{item.title}</h1>
+          <p className="item-only glow-yellow">ONLY</p>
+          <Price cents={item.price} className="item-price glow-yellow" />
+          <p className="item-facts glow-white">
+            {[item.platform, item.region, item.includes].filter(Boolean).join(' • ').toUpperCase()}
+            <br />
+            CONDITION: {item.condition.toUpperCase()}
+          </p>
+          <div className="item-hot">NOT FOR SALE YET</div>
+          <p className="item-fine glow-white">Offer valid while supplies last. Supplies: 1.</p>
+        </div>
+      </div>
+
+      <nav className="item-nav glow-yellow">
+        <Link to={`/store/${section.slug}`}>&larr; BACK</Link>
+        <Link to={`/store/${prev.section}/${prev.id}`}>&lsaquo; PREV</Link>
+        <Link to={`/store/${next.section}/${next.id}`}>NEXT &rsaquo;</Link>
+      </nav>
+    </div>
+  )
+}

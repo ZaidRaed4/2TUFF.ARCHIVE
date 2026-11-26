@@ -2,6 +2,7 @@ import { Navigate, Route, Routes } from 'react-router-dom'
 import CrtScreen from './crt/CrtScreen.jsx'
 import Landing from './pages/Landing.jsx'
 import Store from './pages/Store.jsx'
+import Item from './pages/Item.jsx'
 import Archive from './pages/Archive.jsx'
 
 export default function App() {
@@ -11,6 +12,7 @@ export default function App() {
         <Route path="/" element={<Landing />} />
         <Route path="/store" element={<Navigate to="/store/playstation" replace />} />
         <Route path="/store/:section" element={<Store />} />
+        <Route path="/store/:section/:itemId" element={<Item />} />
         <Route path="/archive" element={<Archive />} />
         <Route path="*" element={<Landing />} />
       </Routes>

@@ -39,6 +39,8 @@
 }
 
 .tile {
+  display: block;
+  text-decoration: none;
   background: var(--blue-deep);
   border: 3px solid #fff;
   padding: 18px;
