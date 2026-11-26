@@ -1,11 +1,18 @@
-import CaseViewer from './viewer/CaseViewer.jsx'
-import { CASE_TEMPLATES } from './viewer/caseTemplates.js'
+import { Route, Routes } from 'react-router-dom'
+import CrtScreen from './crt/CrtScreen.jsx'
+import Landing from './pages/Landing.jsx'
+import Store from './pages/Store.jsx'
+import Archive from './pages/Archive.jsx'
 
 export default function App() {
   return (
-    <main className="app">
-      <header className="topbar">2Tuff</header>
-      <CaseViewer template={CASE_TEMPLATES['ps2-dvd-case']} />
-    </main>
+    <CrtScreen>
+      <Routes>
+        <Route path="/" element={<Landing />} />
+        <Route path="/store" element={<Store />} />
+        <Route path="/archive" element={<Archive />} />
+        <Route path="*" element={<Landing />} />
+      </Routes>
+    </CrtScreen>
   )
 }
