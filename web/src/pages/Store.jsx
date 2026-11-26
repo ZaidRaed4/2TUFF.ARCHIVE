@@ -44,11 +44,18 @@ export default function Store() {
         </nav>
       </header>
 
-      <section className="store-grid">
-        {items.map((item) => (
-          <ItemTile key={item.id} item={item} />
-        ))}
-      </section>
+      {items.length ? (
+        <section className="store-grid">
+          {items.map((item) => (
+            <ItemTile key={item.id} item={item} />
+          ))}
+        </section>
+      ) : (
+        <div className="empty">
+          <p className="empty-title glow-yellow">NOTHING ON AIR YET</p>
+          <p className="empty-sub glow-white">New stock for {section.name} is coming soon.</p>
+        </div>
+      )}
 
       <Ticker text={tickerText.repeat(2)} />
     </div>

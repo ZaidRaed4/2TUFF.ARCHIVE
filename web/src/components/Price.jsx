@@ -1,10 +1,12 @@
-export default function Price({ cents, className = '' }) {
-  const dollars = Math.floor(cents / 100)
-  const rest = String(cents % 100).padStart(2, '0')
+export default function Price({ amount, className = '' }) {
+  const whole = Math.floor(amount)
+  const fils = Math.round((amount - whole) * 1000)
   return (
     <span className={`price ${className}`}>
-      ${dollars}
-      <span className="price-cents">{rest}</span>
+      {whole}
+      <span className="price-cents">
+        {fils ? `.${String(fils).padStart(3, '0')} ` : ''}JD
+      </span>
     </span>
   )
 }

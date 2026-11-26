@@ -13,7 +13,7 @@ export default function ItemTile({ item }) {
       <h3 className="tile-name glow-white">{item.title}</h3>
       <p className="tile-note glow-white">{item.note}</p>
       <p className="tile-only glow-yellow">{item.soldOn ? `AIRED ${soldLabel(item)} • SOLD FOR` : 'ONLY'}</p>
-      <Price cents={item.price} className="tile-price glow-yellow" />
+      <Price amount={item.price} className="tile-price glow-yellow" />
     </Link>
   )
 }

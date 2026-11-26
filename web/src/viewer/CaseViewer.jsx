@@ -1,6 +1,6 @@
-import { useEffect, useMemo } from 'react'
+import { Suspense, useEffect, useMemo } from 'react'
 import { Canvas, useThree } from '@react-three/fiber'
-import { OrbitControls } from '@react-three/drei'
+import { OrbitControls, useTexture } from '@react-three/drei'
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import CaseModel from './CaseModel.jsx'
@@ -28,10 +28,24 @@ function StudioEnvironment({ intensity = 0.4 }) {
   return null
 }
 
-export default function CaseViewer({ template, textures }) {
+function ScannedCase({ template, scans }) {
+  const textures = useTexture(scans)
+  Object.values(textures).forEach((texture) => {
+    if (texture.colorSpace !== THREE.SRGBColorSpace) {
+      texture.colorSpace = THREE.SRGBColorSpace
+      texture.needsUpdate = true
+    }
+  })
+  return <CaseModel template={template} textures={textures} />
+}
+
+function PlaceholderCase({ template }) {
   const placeholders = useMemo(() => makePlaceholderTextures(template), [template])
   useEffect(() => () => Object.values(placeholders).forEach((t) => t.dispose()), [placeholders])
+  return <CaseModel template={template} textures={placeholders} />
+}
 
+export default function CaseViewer({ template, scans }) {
   return (
     <div className="viewer">
       <Canvas dpr={[1, 2]} camera={{ position: [0, 0, 3.8], fov: 35, near: 0.05, far: 50 }}>
@@ -39,7 +53,13 @@ export default function CaseViewer({ template, textures }) {
         <directionalLight position={[2, 3, 4]} intensity={0.9} />
         <StudioEnvironment />
 
-        <CaseModel template={template} textures={textures ?? placeholders} />
+        {scans ? (
+          <Suspense fallback={null}>
+            <ScannedCase template={template} scans={scans} />
+          </Suspense>
+        ) : (
+          <PlaceholderCase template={template} />
+        )}
 
         <OrbitControls makeDefault enablePan minDistance={1.2} maxDistance={6} />
       </Canvas>

@@ -69,3 +69,8 @@
     right: 18px;
   }
 }
+
+.archive-view-stage .art-photo {
+  max-height: 78vh;
+  max-width: 80vw;
+}

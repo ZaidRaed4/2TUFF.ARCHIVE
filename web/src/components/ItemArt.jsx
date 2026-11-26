@@ -1,4 +1,8 @@
 export default function ItemArt({ item }) {
+  if (item.cover) {
+    return <img className={`art-photo art-photo-${item.kind}`} src={item.cover} alt={item.title} loading="lazy" />
+  }
+
   if (item.kind === 'case') {
     return (
       <div className="art-case" style={{ '--art': item.color }}>

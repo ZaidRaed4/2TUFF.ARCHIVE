@@ -5,7 +5,7 @@ import Price from '../components/Price.jsx'
 import CaseViewer from '../viewer/CaseViewer.jsx'
 import { CASE_TEMPLATES } from '../viewer/caseTemplates.js'
 import { findSection } from '../data/sections.js'
-import { findItem, itemPath, neighborItem } from '../data/items.js'
+import { findItem, hasNeighbors, itemPath, neighborItem } from '../data/items.js'
 import './store.css'
 import './item.css'
 
@@ -53,7 +53,7 @@ export default function Item() {
 
       <div className="item-wrap">
         <div className="item-stage">
-          {template ? <CaseViewer key={item.id} template={template} /> : <ItemArt item={item} />}
+          {template ? <CaseViewer key={item.id} template={template} scans={item.scans} /> : <ItemArt item={item} />}
           <div className="item-burst">
             1 OF
             <br />1
@@ -63,11 +63,17 @@ export default function Item() {
         <div className="item-info">
           <h1 className="item-title glow-white">{item.title}</h1>
           <p className="item-only glow-yellow">ONLY</p>
-          <Price cents={item.price} className="item-price glow-yellow" />
+          <Price amount={item.price} className="item-price glow-yellow" />
           <p className="item-facts glow-white">
             {[item.platform, item.region, item.includes].filter(Boolean).join(' • ').toUpperCase()}
             <br />
             CONDITION: {item.condition.toUpperCase()}
+            {item.serial && (
+              <>
+                <br />
+                SERIAL: {item.serial}
+              </>
+            )}
           </p>
           <div className="item-hot">NOT FOR SALE YET</div>
           <p className="item-fine glow-white">Offer valid while supplies last. Supplies: 1.</p>
@@ -76,8 +82,12 @@ export default function Item() {
 
       <nav className="item-nav glow-yellow">
         <Link to={`/store/${section.slug}`}>&larr; BACK</Link>
-        <Link to={itemPath(prev)}>&lsaquo; PREV</Link>
-        <Link to={itemPath(next)}>NEXT &rsaquo;</Link>
+        {hasNeighbors(item) && (
+          <>
+            <Link to={itemPath(prev)}>&lsaquo; PREV</Link>
+            <Link to={itemPath(next)}>NEXT &rsaquo;</Link>
+          </>
+        )}
       </nav>
     </div>
   )

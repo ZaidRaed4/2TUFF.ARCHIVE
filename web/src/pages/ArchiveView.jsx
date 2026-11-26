@@ -3,7 +3,7 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import ItemArt from '../components/ItemArt.jsx'
 import CaseViewer from '../viewer/CaseViewer.jsx'
 import { CASE_TEMPLATES } from '../viewer/caseTemplates.js'
-import { findItem, itemPath, neighborItem } from '../data/items.js'
+import { findItem, hasNeighbors, itemPath, neighborItem } from '../data/items.js'
 import './store.css'
 import './archive-view.css'
 
@@ -37,15 +37,17 @@ export default function ArchiveView() {
   return (
     <div className="archive-view">
       <div className="archive-view-stage">
-        {template ? <CaseViewer key={item.id} template={template} /> : <ItemArt item={item} />}
+        {template ? <CaseViewer key={item.id} template={template} scans={item.scans} /> : <ItemArt item={item} />}
       </div>
       <Link to="/archive" className="archive-view-back glow-yellow">
         &larr; ARCHIVE
       </Link>
-      <nav className="archive-view-nav glow-yellow">
-        <Link to={itemPath(prev)}>&lsaquo; PREV</Link>
-        <Link to={itemPath(next)}>NEXT &rsaquo;</Link>
-      </nav>
+      {hasNeighbors(item) && (
+        <nav className="archive-view-nav glow-yellow">
+          <Link to={itemPath(prev)}>&lsaquo; PREV</Link>
+          <Link to={itemPath(next)}>NEXT &rsaquo;</Link>
+        </nav>
+      )}
     </div>
   )
 }
