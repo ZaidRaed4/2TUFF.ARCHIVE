@@ -47,7 +47,7 @@ a {
 }
 
 .page {
-  height: 100%;
+  min-height: 100%;
   display: flex;
   flex-direction: column;
 }
@@ -122,6 +122,13 @@ a {
 .landing-link:focus-visible {
   transform: scale(1.04);
   outline: none;
+}
+
+.landing-link:hover::before,
+.landing-link:focus-visible::before {
+  content: '\25B6\00a0\00a0';
+  font-size: 0.4em;
+  vertical-align: middle;
 }
 
 .empty {

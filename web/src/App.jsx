@@ -1,4 +1,4 @@
-import { Route, Routes } from 'react-router-dom'
+import { Navigate, Route, Routes } from 'react-router-dom'
 import CrtScreen from './crt/CrtScreen.jsx'
 import Landing from './pages/Landing.jsx'
 import Store from './pages/Store.jsx'
@@ -9,7 +9,8 @@ export default function App() {
     <CrtScreen>
       <Routes>
         <Route path="/" element={<Landing />} />
-        <Route path="/store" element={<Store />} />
+        <Route path="/store" element={<Navigate to="/store/playstation" replace />} />
+        <Route path="/store/:section" element={<Store />} />
         <Route path="/archive" element={<Archive />} />
         <Route path="*" element={<Landing />} />
       </Routes>
