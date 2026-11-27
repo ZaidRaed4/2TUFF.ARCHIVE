@@ -91,6 +91,12 @@ a {
   transition: transform 0.15s;
 }
 
+.landing-link-small {
+  margin-top: 10px;
+  font-size: clamp(28px, 4.4vw, 54px);
+  letter-spacing: 0.08em;
+}
+
 .landing-link:hover,
 .landing-link:focus-visible {
   transform: scale(1.04);

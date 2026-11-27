@@ -11,6 +11,9 @@ export default function Landing() {
         <Link to="/archive" className="landing-link glow-white">
           ARCHIVE
         </Link>
+        <Link to="/about" className="landing-link landing-link-small glow-white">
+          ABOUT
+        </Link>
       </nav>
     </section>
   )

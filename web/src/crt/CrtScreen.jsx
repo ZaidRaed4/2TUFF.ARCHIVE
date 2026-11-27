@@ -30,6 +30,7 @@ function osdNumber(pathname) {
   const [, area, slug] = pathname.split('/')
   if (area === 'store') return findSection(slug)?.number ?? SECTIONS[0].number
   if (area === 'archive') return '99'
+  if (area === 'about') return 'AV1'
   return ''
 }
 
