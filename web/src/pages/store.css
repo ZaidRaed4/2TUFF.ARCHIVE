@@ -135,6 +135,11 @@
   color: var(--blue-deep);
 }
 
+.tile-sticker.is-admin-pick {
+  background: var(--ink);
+  color: var(--yellow);
+}
+
 .tile-sticker.is-classic {
   background: #13a05a;
   color: #fff;
