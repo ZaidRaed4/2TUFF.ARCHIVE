@@ -223,6 +223,18 @@ export function itemLabel(item) {
   return LABELS.find((label) => label.slug === slug)
 }
 
+export function searchItems(query, order) {
+  const words = query.trim().toLowerCase().split(/\s+/).filter(Boolean)
+  const found = forSale.filter((item) => {
+    const text = [item.title, item.note, item.platform, item.region, item.serial, item.section]
+      .filter(Boolean)
+      .join(' ')
+      .toLowerCase()
+    return words.every((word) => text.includes(word))
+  })
+  return found.sort((a, b) => (order === 'desc' ? b.price - a.price : a.price - b.price))
+}
+
 export function archivedItems() {
   return archived
 }

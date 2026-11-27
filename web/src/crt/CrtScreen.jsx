@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import { SECTIONS, findSection } from '../data/sections.js'
 import './crt.css'
@@ -26,8 +26,10 @@ function localTime() {
   return timeFormat.format(new Date()).toUpperCase()
 }
 
-function osdNumber(pathname) {
+function osdNumber(pathname, search) {
   const [, area, slug] = pathname.split('/')
+  const params = new URLSearchParams(search)
+  if (area === 'store' && (params.get('q') || params.get('price'))) return 'PG'
   if (area === 'store') return findSection(slug)?.number ?? SECTIONS[0].number
   if (area === 'archive') return '99'
   if (area === 'about') return 'AV1'
@@ -35,10 +37,15 @@ function osdNumber(pathname) {
 }
 
 export default function CrtScreen({ children }) {
-  const { pathname } = useLocation()
+  const { pathname, search } = useLocation()
   const noiseRef = useRef(null)
   const staticRef = useRef(null)
+  const contentRef = useRef(null)
   const [burst, setBurst] = useState(false)
+
+  useLayoutEffect(() => {
+    if (contentRef.current) contentRef.current.scrollTop = 0
+  }, [pathname])
   const [time, setTime] = useState(localTime)
   const firstRender = useRef(true)
 
@@ -77,7 +84,9 @@ export default function CrtScreen({ children }) {
   return (
     <div className="crt">
       <div className="crt-screen">
-        <div className="crt-content">{children}</div>
+        <div className="crt-content" ref={contentRef}>
+          {children}
+        </div>
 
         <div className="crt-layer crt-scanlines" />
         <div className="crt-layer crt-vignette" />
@@ -92,7 +101,7 @@ export default function CrtScreen({ children }) {
           height={NOISE_H}
         />
 
-        <div className="crt-osd crt-osd-number">{osdNumber(pathname)}</div>
+        <div className="crt-osd crt-osd-number">{osdNumber(pathname, search)}</div>
         <div className="crt-osd crt-osd-time">{time}</div>
       </div>
     </div>

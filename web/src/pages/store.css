@@ -5,6 +5,14 @@
   padding: 24px 120px 10px 34px;
 }
 
+.store-bar-find {
+  align-items: flex-start;
+}
+
+.store-bar-find .site-logo {
+  line-height: 37px;
+}
+
 .store-tabs {
   display: flex;
   flex-wrap: wrap;
@@ -29,6 +37,182 @@
 .store-tab.active {
   background: var(--yellow);
   color: var(--ink);
+}
+
+.store-find {
+  margin-left: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.store-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 10px;
+  border: 2px solid var(--yellow);
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 15px;
+  color: var(--yellow);
+  cursor: text;
+  transition: background 0.12s, color 0.12s;
+}
+
+.store-search input {
+  width: 200px;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: none;
+  color: #fff;
+  font-family: 'Archivo Narrow', sans-serif;
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.store-search input::placeholder {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.store-search:hover {
+  background: rgba(255, 216, 58, 0.15);
+}
+
+.store-search:focus-within {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.store-search:focus-within input {
+  color: var(--ink);
+}
+
+.store-search:focus-within input::placeholder {
+  color: rgba(6, 16, 63, 0.45);
+}
+
+.store-find-row {
+  display: flex;
+  gap: 8px;
+}
+
+.store-find-row .store-platform {
+  background: none;
+  cursor: pointer;
+}
+
+.store-find-row .store-platform.active {
+  background: #fff;
+}
+
+.store-clear {
+  font-size: 16px;
+  line-height: 1;
+  padding: 3px 9px 4px;
+}
+
+.guide {
+  padding: 14px 34px 28px;
+}
+
+.guide-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 4px;
+  padding-bottom: 6px;
+  border-bottom: 3px solid var(--yellow);
+}
+
+.guide-title {
+  margin: 0;
+  font-family: 'Archivo Black', sans-serif;
+  font-weight: 400;
+  font-size: 28px;
+}
+
+.guide-count {
+  font-family: 'VT323', monospace;
+  font-size: 26px;
+  color: var(--osd);
+  text-align: right;
+}
+
+.guide-row {
+  display: grid;
+  grid-template-columns: 90px auto 1fr auto;
+  gap: 20px;
+  align-items: center;
+  padding: 12px 0;
+  border-bottom: 2px solid rgba(255, 255, 255, 0.3);
+  text-decoration: none;
+}
+
+.guide-row:hover .guide-name {
+  color: var(--yellow);
+}
+
+.guide-art {
+  height: 110px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.guide-art img {
+  max-width: 100%;
+  max-height: 100%;
+  filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, 0.35));
+}
+
+.guide-text {
+  display: flex;
+  flex-direction: column;
+}
+
+.guide-name {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 24px;
+  text-transform: uppercase;
+}
+
+.guide-note {
+  font-size: 16px;
+  opacity: 0.85;
+}
+
+.guide-where {
+  margin-top: 2px;
+  font-family: 'VT323', monospace;
+  font-size: 20px;
+  color: #cfd6ff;
+}
+
+.guide-lead {
+  height: 0;
+  margin-top: 10px;
+  border-bottom: 3px dotted rgba(255, 216, 58, 0.7);
+}
+
+.guide-price {
+  font-size: 46px;
+}
+
+.guide-empty {
+  padding: 70px 0;
+  text-align: center;
+  font-family: 'VT323', monospace;
+  font-size: 64px;
+  color: var(--osd);
+}
+
+.guide-empty small {
+  display: block;
+  font-size: 28px;
+  color: #cfd6ff;
 }
 
 .store-platforms {
@@ -377,6 +561,63 @@
     align-items: flex-start;
     gap: 12px;
     padding: 16px 70px 8px 16px;
+  }
+
+  .store-find {
+    margin-left: 0;
+    align-items: flex-start;
+  }
+
+  .store-search {
+    font-size: 12px;
+  }
+
+  .store-search input {
+    width: 170px;
+    font-size: 15px;
+  }
+
+  .guide {
+    padding: 10px 16px 20px;
+  }
+
+  .guide-head {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .guide-count {
+    font-size: 20px;
+    text-align: left;
+  }
+
+  .guide-row {
+    grid-template-columns: 56px 1fr auto;
+    gap: 12px;
+  }
+
+  .guide-lead {
+    display: none;
+  }
+
+  .guide-art {
+    height: 76px;
+  }
+
+  .guide-name {
+    font-size: 16px;
+  }
+
+  .guide-note {
+    font-size: 13px;
+  }
+
+  .guide-where {
+    font-size: 16px;
+  }
+
+  .guide-price {
+    font-size: 30px;
   }
 
   .store-tab {
