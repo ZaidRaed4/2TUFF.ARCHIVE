@@ -263,6 +263,11 @@
   box-shadow: 6px 6px 0 rgba(0, 0, 0, 0.35);
 }
 
+.art-photo-card {
+  box-shadow: none;
+  filter: drop-shadow(6px 6px 0 rgba(0, 0, 0, 0.35));
+}
+
 .art-case {
   position: relative;
   width: 62%;

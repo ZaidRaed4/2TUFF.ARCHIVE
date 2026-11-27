@@ -1,6 +1,7 @@
-export const CASE_TEMPLATES = {
+export const TEMPLATES = {
   'ps2-dvd-case': {
     slug: 'ps2-dvd-case',
+    kind: 'case',
     name: 'PS2 DVD keep case',
 
     widthMm: 135,
@@ -20,6 +21,7 @@ export const CASE_TEMPLATES = {
 
   'psp-umd-case': {
     slug: 'psp-umd-case',
+    kind: 'case',
     name: 'PSP UMD keep case',
 
     widthMm: 98.3,
@@ -34,6 +36,22 @@ export const CASE_TEMPLATES = {
       caseColor: '#1b1c20',
       clearcoat: 0.7,
       clearcoatRoughness: 0.08,
+    },
+  },
+
+  'pokemon-card': {
+    slug: 'pokemon-card',
+    kind: 'card',
+    name: 'Pokémon card',
+
+    widthMm: 63,
+    heightMm: 88,
+    depthMm: 0.4,
+    cornerMm: 3,
+
+    viewerConfig: {
+      edgeColor: '#e9e6df',
+      foil: 0.18,
     },
   },
 }

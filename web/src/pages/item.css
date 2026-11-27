@@ -207,7 +207,7 @@
 
 .box-piece img {
   height: min(52vh, 520px);
-  box-shadow: 5px 9px 14px rgba(0, 0, 0, 0.35);
+  filter: drop-shadow(5px 9px 7px rgba(0, 0, 0, 0.35));
 }
 
 .box-label {

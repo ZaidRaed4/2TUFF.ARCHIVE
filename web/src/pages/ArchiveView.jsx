@@ -1,8 +1,8 @@
 import { useEffect } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import ItemArt from '../components/ItemArt.jsx'
-import CaseViewer from '../viewer/CaseViewer.jsx'
-import { CASE_TEMPLATES } from '../viewer/caseTemplates.js'
+import ItemViewer from '../viewer/ItemViewer.jsx'
+import { TEMPLATES } from '../viewer/templates.js'
 import { findItem, hasNeighbors, itemPath, neighborItem } from '../data/items.js'
 import './store.css'
 import './archive-view.css'
@@ -30,14 +30,14 @@ export default function ArchiveView() {
 
   if (!item?.soldOn) return <Navigate to="/archive" replace />
 
-  const template = item.model && CASE_TEMPLATES[item.model]
+  const template = item.model && TEMPLATES[item.model]
   const prev = neighborItem(item, -1)
   const next = neighborItem(item, 1)
 
   return (
     <div className="archive-view">
       <div className="archive-view-stage">
-        {template ? <CaseViewer key={item.id} template={template} scans={item.scans} /> : <ItemArt item={item} />}
+        {template ? <ItemViewer key={item.id} template={template} scans={item.scans} /> : <ItemArt item={item} />}
       </div>
       <Link to="/archive" className="archive-view-back glow-yellow">
         &larr; ARCHIVE

@@ -177,6 +177,29 @@ export const ITEMS = [
       { src: '/items/psp-fifa-07/manual.jpg', label: 'Manual' },
     ],
   },
+  {
+    id: 'pkmn-inkay-m6-085',
+    section: 'cards',
+    title: 'Inkay AR',
+    note: 'Pokémon • Japanese',
+    price: 5,
+    kind: 'card',
+    platform: 'Pokémon TCG',
+    region: 'Japanese',
+    serial: 'M6 085/076',
+    includes: 'Card, sleeve',
+    condition: 'Near mint',
+    model: 'pokemon-card',
+    cover: '/items/pkmn-inkay-m6-085/cover.webp',
+    scans: {
+      front: '/items/pkmn-inkay-m6-085/front.jpg',
+      back: '/items/pkmn-inkay-m6-085/back.jpg',
+    },
+    contents: [
+      { src: '/items/pkmn-inkay-m6-085/card.webp', label: 'Card' },
+      { src: '/items/pkmn-inkay-m6-085/sleeve.jpg', label: 'Sleeve' },
+    ],
+  },
 ]
 
 const forSale = ITEMS.filter((item) => !item.soldOn)

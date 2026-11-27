@@ -3,7 +3,8 @@ import { Canvas, useThree } from '@react-three/fiber'
 import { OrbitControls, useTexture } from '@react-three/drei'
 import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
-import CaseModel from './CaseModel.jsx'
+import CaseModel, { MM_TO_UNITS } from './CaseModel.jsx'
+import CardModel from './CardModel.jsx'
 import { makePlaceholderTextures } from './placeholderTextures.js'
 
 function StudioEnvironment({ intensity = 0.4 }) {
@@ -28,7 +29,7 @@ function StudioEnvironment({ intensity = 0.4 }) {
   return null
 }
 
-function ScannedCase({ template, scans }) {
+function Scanned({ template, scans }) {
   const textures = useTexture(scans)
   Object.values(textures).forEach((texture) => {
     if (texture.colorSpace !== THREE.SRGBColorSpace) {
@@ -36,7 +37,8 @@ function ScannedCase({ template, scans }) {
       texture.needsUpdate = true
     }
   })
-  return <CaseModel template={template} textures={textures} />
+  const Model = template.kind === 'card' ? CardModel : CaseModel
+  return <Model template={template} textures={textures} />
 }
 
 function PlaceholderCase({ template }) {
@@ -45,23 +47,26 @@ function PlaceholderCase({ template }) {
   return <CaseModel template={template} textures={placeholders} />
 }
 
-export default function CaseViewer({ template, scans, distance = 3.8 }) {
+export default function ItemViewer({ template, scans, zoom = 2.27 }) {
+  const size = template.heightMm * MM_TO_UNITS
+  const distance = size * zoom
+
   return (
     <div className="viewer">
-      <Canvas dpr={[1, 2]} camera={{ position: [0, 0, distance], fov: 35, near: 0.05, far: 50 }}>
-        <hemisphereLight args={['#ffffff', '#3a3a48', 1.0]} />
-        <directionalLight position={[2, 3, 4]} intensity={0.9} />
-        <StudioEnvironment />
+      <Canvas dpr={[1, 2]} camera={{ position: [0, 0, distance], fov: 35, near: 0.01, far: 50 }}>
+        <hemisphereLight args={['#ffffff', '#3a3a48', 1.25]} />
+        <directionalLight position={[4, 2.5, 1]} intensity={1.4} />
+        <StudioEnvironment intensity={0.22} />
 
         {scans ? (
           <Suspense fallback={null}>
-            <ScannedCase template={template} scans={scans} />
+            <Scanned template={template} scans={scans} />
           </Suspense>
         ) : (
           <PlaceholderCase template={template} />
         )}
 
-        <OrbitControls makeDefault enablePan minDistance={1.2} maxDistance={6} />
+        <OrbitControls makeDefault enablePan minDistance={size * 0.7} maxDistance={size * 3.6} />
       </Canvas>
     </div>
   )

@@ -3,8 +3,8 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import BoxContents from '../components/BoxContents.jsx'
 import ItemArt from '../components/ItemArt.jsx'
 import Price from '../components/Price.jsx'
-import CaseViewer from '../viewer/CaseViewer.jsx'
-import { CASE_TEMPLATES } from '../viewer/caseTemplates.js'
+import ItemViewer from '../viewer/ItemViewer.jsx'
+import { TEMPLATES } from '../viewer/templates.js'
 import { findSection, sectionPath } from '../data/sections.js'
 import { findItem, hasNeighbors, itemPath, neighborItem } from '../data/items.js'
 import './store.css'
@@ -35,7 +35,7 @@ export default function Item() {
 
   const prev = neighborItem(item, -1)
   const next = neighborItem(item, 1)
-  const template = item.model && CASE_TEMPLATES[item.model]
+  const template = item.model && TEMPLATES[item.model]
 
   return (
     <div className="page item-page">
@@ -60,7 +60,7 @@ export default function Item() {
 
       <div className="item-wrap">
         <div className="item-stage">
-          {template ? <CaseViewer key={item.id} template={template} scans={item.scans} distance={3} /> : <ItemArt item={item} />}
+          {template ? <ItemViewer key={item.id} template={template} scans={item.scans} zoom={template.kind === 'card' ? 2.1 : 1.8} /> : <ItemArt item={item} />}
           <div className="item-burst">
             1 OF
             <br />1
@@ -78,7 +78,7 @@ export default function Item() {
             {item.serial && (
               <>
                 <br />
-                SERIAL: {item.serial}
+                {item.kind === 'card' ? 'CARD NO.' : 'SERIAL'}: {item.serial}
               </>
             )}
           </p>
