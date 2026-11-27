@@ -4,7 +4,7 @@ import ItemArt from '../components/ItemArt.jsx'
 import Price from '../components/Price.jsx'
 import CaseViewer from '../viewer/CaseViewer.jsx'
 import { CASE_TEMPLATES } from '../viewer/caseTemplates.js'
-import { findSection } from '../data/sections.js'
+import { findSection, sectionPath } from '../data/sections.js'
 import { findItem, hasNeighbors, itemPath, neighborItem } from '../data/items.js'
 import './store.css'
 import './item.css'
@@ -42,18 +42,23 @@ export default function Item() {
           2TUFF
         </Link>
         <nav className="item-trail glow-white">
-          <Link to={`/store/${section.slug}`}>STORE</Link>
+          <Link to="/store">STORE</Link>
           <span> / </span>
           <Link to={`/store/${section.slug}`}>
             {section.number} {section.name.toUpperCase()}
           </Link>
-          <span> / {item.platform.toUpperCase()}</span>
+          <span> / </span>
+          {section.byPlatform ? (
+            <Link to={sectionPath(section, item.platform)}>{item.platform.toUpperCase()}</Link>
+          ) : (
+            <span>{item.platform.toUpperCase()}</span>
+          )}
         </nav>
       </header>
 
       <div className="item-wrap">
         <div className="item-stage">
-          {template ? <CaseViewer key={item.id} template={template} scans={item.scans} /> : <ItemArt item={item} />}
+          {template ? <CaseViewer key={item.id} template={template} scans={item.scans} distance={3} /> : <ItemArt item={item} />}
           <div className="item-burst">
             1 OF
             <br />1
@@ -75,8 +80,7 @@ export default function Item() {
               </>
             )}
           </p>
-          <div className="item-hot">NOT FOR SALE YET</div>
-          <p className="item-fine glow-white">Offer valid while supplies last. Supplies: 1.</p>
+          <div className="item-hot">PURCHASE</div>
         </div>
       </div>
 

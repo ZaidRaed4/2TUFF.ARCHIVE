@@ -11,7 +11,7 @@ export default function App() {
     <CrtScreen>
       <Routes>
         <Route path="/" element={<Landing />} />
-        <Route path="/store" element={<Navigate to="/store/playstation" replace />} />
+        <Route path="/store" element={<Navigate to="/store/featured" replace />} />
         <Route path="/store/:section" element={<Store />} />
         <Route path="/store/:section/:itemId" element={<Item />} />
         <Route path="/archive" element={<Archive />} />

@@ -1,7 +1,18 @@
+export const LABELS = [
+  { slug: 'featured', name: 'Featured' },
+  { slug: 'cool-find', name: 'Cool Find' },
+  { slug: 'hot', name: 'Hot!' },
+  { slug: 'editors-pick', name: "Editor's Pick" },
+  { slug: 'classic', name: 'Classic!' },
+  { slug: 'rare', name: 'Rare' },
+  { slug: 'new-in', name: 'New In' },
+]
+
 export const ITEMS = [
   {
     id: 'psp-daxter',
-    section: 'playstation',
+    section: 'games',
+    labels: ['featured'],
     title: 'Daxter',
     note: 'PSP • complete',
     price: 15,
@@ -26,6 +37,20 @@ const archived = ITEMS.filter((item) => item.soldOn).sort((a, b) => b.soldOn.loc
 
 export function itemsInSection(slug) {
   return forSale.filter((item) => item.section === slug)
+}
+
+export function itemsWithLabel(slug) {
+  return forSale.filter((item) => item.labels?.includes(slug))
+}
+
+export function featuredItems() {
+  const seen = new Set()
+  return LABELS.flatMap((label) => itemsWithLabel(label.slug)).filter((item) => !seen.has(item.id) && seen.add(item.id))
+}
+
+export function itemLabel(item) {
+  const slug = item.labels?.[0]
+  return LABELS.find((label) => label.slug === slug)
 }
 
 export function archivedItems() {

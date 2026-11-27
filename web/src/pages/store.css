@@ -31,6 +31,32 @@
   color: var(--ink);
 }
 
+.store-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 34px 0;
+}
+
+.store-platform {
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 13px;
+  padding: 4px 9px;
+  border: 2px solid #fff;
+  color: #fff;
+  text-decoration: none;
+  transition: background 0.12s, color 0.12s;
+}
+
+.store-platform:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.store-platform.active {
+  background: #fff;
+  color: var(--ink);
+}
+
 .store-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
@@ -39,6 +65,7 @@
 }
 
 .tile {
+  position: relative;
   display: block;
   text-decoration: none;
   background: var(--blue-deep);
@@ -76,6 +103,91 @@
   font-size: 38px;
   letter-spacing: 0.06em;
   box-shadow: 4px 4px 0 rgba(0, 0, 0, 0.35);
+}
+
+.tile-sticker {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 4px 10px;
+  background: #e8262e;
+  color: #fff;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  transform: rotate(-3deg);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.tile-sticker.is-cool-find {
+  background: var(--yellow);
+  color: var(--ink);
+}
+
+.tile-sticker.is-hot {
+  background: #ff5a1f;
+  color: #fff;
+}
+
+.tile-sticker.is-editors-pick {
+  background: #fff;
+  color: var(--blue-deep);
+}
+
+.tile-sticker.is-classic {
+  background: #13a05a;
+  color: #fff;
+}
+
+.tile-sticker.is-rare {
+  background: #8a2be2;
+  color: #fff;
+}
+
+.tile-sticker.is-new-in {
+  background: var(--osd);
+  color: var(--ink);
+}
+
+.store-grid.is-spotlight {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.store-grid.is-spotlight .tile-art {
+  height: clamp(150px, 22vh, 220px);
+}
+
+.store-grid.is-spotlight .tile-price {
+  font-size: 44px;
+}
+
+.tile-spotlight {
+  grid-row: span 2;
+  display: flex;
+  flex-direction: column;
+}
+
+.store-grid.is-spotlight .tile-spotlight .tile-art {
+  flex: none;
+  min-height: 0;
+  height: clamp(240px, calc(100vh - 500px), 480px);
+}
+
+.tile-spotlight .tile-sticker {
+  position: static;
+  display: inline-block;
+  margin-top: 14px;
+  margin-bottom: 10px;
+}
+
+.tile-spotlight .tile-name {
+  font-size: 34px;
+}
+
+.store-grid.is-spotlight .tile-spotlight .tile-price {
+  font-size: 96px;
 }
 
 .archive-title {
@@ -117,10 +229,20 @@
 }
 
 .price-cents {
+  position: relative;
   font-size: 0.42em;
-  margin-left: 2px;
+  margin-left: 0.12em;
   padding-bottom: 0.05em;
-  border-bottom: 0.08em solid currentColor;
+}
+
+.price-cents::after {
+  content: '';
+  position: absolute;
+  left: 0.2em;
+  right: 0;
+  bottom: 0;
+  height: 0.08em;
+  background: currentColor;
 }
 
 .tile-price {
@@ -271,6 +393,50 @@
   }
 
   .tile-price {
+    font-size: 30px;
+  }
+
+  .store-platforms {
+    padding: 6px 16px 0;
+  }
+
+  .store-platform {
+    font-size: 11px;
+    padding: 3px 7px;
+  }
+
+  .tile-sticker {
+    top: 8px;
+    left: 8px;
+    font-size: 11px;
+    padding: 3px 7px;
+  }
+
+  .store-grid.is-spotlight {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .tile-spotlight {
+    grid-column: span 2;
+    grid-row: auto;
+  }
+
+  .store-grid.is-spotlight .tile-spotlight .tile-art {
+    flex: none;
+    height: 280px;
+    min-height: 0;
+  }
+
+  .tile-spotlight .tile-name {
+    font-size: 20px;
+  }
+
+  .store-grid.is-spotlight .tile-spotlight .tile-price {
+    font-size: 52px;
+  }
+
+  .store-grid.is-spotlight .tile-price {
     font-size: 30px;
   }
 

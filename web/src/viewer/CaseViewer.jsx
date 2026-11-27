@@ -45,10 +45,10 @@ function PlaceholderCase({ template }) {
   return <CaseModel template={template} textures={placeholders} />
 }
 
-export default function CaseViewer({ template, scans }) {
+export default function CaseViewer({ template, scans, distance = 3.8 }) {
   return (
     <div className="viewer">
-      <Canvas dpr={[1, 2]} camera={{ position: [0, 0, 3.8], fov: 35, near: 0.05, far: 50 }}>
+      <Canvas dpr={[1, 2]} camera={{ position: [0, 0, distance], fov: 35, near: 0.05, far: 50 }}>
         <hemisphereLight args={['#ffffff', '#3a3a48', 1.0]} />
         <directionalLight position={[2, 3, 4]} intensity={0.9} />
         <StudioEnvironment />

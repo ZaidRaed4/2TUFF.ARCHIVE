@@ -14,15 +14,15 @@
 .item-wrap {
   flex: 1;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-  gap: 34px;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+  gap: 40px;
   align-items: center;
   padding: 10px 60px 0 50px;
 }
 
 .item-stage {
   position: relative;
-  height: min(62vh, 560px);
+  height: min(76vh, 780px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -71,7 +71,7 @@
 .item-title {
   margin: 0;
   font-family: 'Archivo Black', sans-serif;
-  font-size: clamp(30px, 3.6vw, 54px);
+  font-size: clamp(26px, 2.4vw, 38px);
   font-weight: 400;
   line-height: 1;
   text-transform: uppercase;
@@ -80,17 +80,17 @@
 .item-only {
   margin: 10px 0 0;
   font-family: 'Archivo Black', sans-serif;
-  font-size: 18px;
+  font-size: 15px;
 }
 
 .item-price {
-  font-size: clamp(90px, 12vw, 180px);
+  font-size: clamp(64px, 6.5vw, 104px);
   margin: 6px 0;
 }
 
 .item-facts {
   margin: 4px 0 16px;
-  font-size: 21px;
+  font-size: 17px;
   line-height: 1.35;
 }
 
@@ -102,7 +102,7 @@
   background: linear-gradient(var(--blue), var(--blue-deep));
   color: var(--yellow);
   font-family: 'Archivo Black', sans-serif;
-  font-size: clamp(22px, 2.6vw, 38px);
+  font-size: clamp(18px, 1.8vw, 26px);
 }
 
 .item-fine {
@@ -136,7 +136,7 @@
   }
 
   .item-stage {
-    height: 44vh;
+    height: 56vh;
   }
 
   .item-burst {
@@ -146,11 +146,11 @@
   }
 
   .item-price {
-    font-size: 84px;
+    font-size: 64px;
   }
 
   .item-facts {
-    font-size: 17px;
+    font-size: 15px;
   }
 
   .item-trail {
