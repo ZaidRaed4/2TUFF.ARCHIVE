@@ -1,9 +1,11 @@
 import { forwardRef, useEffect, useState } from 'react'
+import ManualReader from './ManualReader.jsx'
 
 const TILTS = ['-3deg', '2.5deg', '-1.5deg', '3deg']
 
 const BoxContents = forwardRef(function BoxContents({ item }, ref) {
   const [open, setOpen] = useState(null)
+  const [reading, setReading] = useState(null)
   const includes = (item.includes ?? '')
     .split(',')
     .map((part) => part.trim().toUpperCase())
@@ -32,13 +34,15 @@ const BoxContents = forwardRef(function BoxContents({ item }, ref) {
             key={piece.src}
             className="box-piece"
             style={{ '--tilt': TILTS[index % TILTS.length] }}
-            onClick={() => setOpen(piece)}
+            onClick={() => (piece.pages?.length ? setReading(piece) : setOpen(piece))}
           >
             <img src={piece.src} alt={`${item.title} ${piece.label}`} />
             <span className="box-label">{piece.label.toUpperCase()}</span>
           </button>
         ))}
       </div>
+
+      {reading && <ManualReader title={item.title} pages={reading.pages} onClose={() => setReading(null)} />}
 
       {open && (
         <div className="box-zoom" onClick={() => setOpen(null)}>

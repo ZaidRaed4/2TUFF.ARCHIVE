@@ -12,7 +12,7 @@ export default function Archive() {
         <Link to="/" className="site-logo glow-yellow">
           2TUFF
         </Link>
-        <h1 className="archive-title glow-white">99 &bull; ARCHIVE &bull; PREVIOUSLY AIRED</h1>
+        <h1 className="archive-title glow-white">ARCHIVE</h1>
       </header>
 
       {items.length ? (

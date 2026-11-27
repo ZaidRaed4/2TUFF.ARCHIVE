@@ -31,7 +31,11 @@ export const ITEMS = [
       spine: '/items/psp-daxter/spine.jpg',
     },
     contents: [
-      { src: '/items/psp-daxter/manual.jpg', label: 'Manual' },
+      {
+        src: '/items/psp-daxter/manual.jpg',
+        label: 'Manual',
+        pages: Array.from({ length: 32 }, (_, i) => `/items/psp-daxter/manual/${String(i + 1).padStart(2, '0')}.jpg`),
+      },
     ],
   },
   {
