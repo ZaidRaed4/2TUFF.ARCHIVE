@@ -1,5 +1,6 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
+import BoxContents from '../components/BoxContents.jsx'
 import ItemArt from '../components/ItemArt.jsx'
 import Price from '../components/Price.jsx'
 import CaseViewer from '../viewer/CaseViewer.jsx'
@@ -12,6 +13,7 @@ import './item.css'
 export default function Item() {
   const { section: slug, itemId } = useParams()
   const navigate = useNavigate()
+  const boxRef = useRef(null)
   const section = findSection(slug)
   const item = findItem(itemId)
 
@@ -85,6 +87,15 @@ export default function Item() {
       </div>
 
       <nav className="item-nav glow-yellow">
+        {item.contents?.length > 0 && (
+          <button
+            type="button"
+            className="item-jump glow-yellow"
+            onClick={() => boxRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          >
+            YOU GET &darr;
+          </button>
+        )}
         <Link to={`/store/${section.slug}`}>&larr; BACK</Link>
         {hasNeighbors(item) && (
           <>
@@ -93,6 +104,8 @@ export default function Item() {
           </>
         )}
       </nav>
+
+      {item.contents?.length > 0 && <BoxContents key={item.id} item={item} ref={boxRef} />}
     </div>
   )
 }

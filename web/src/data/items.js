@@ -30,6 +30,9 @@ export const ITEMS = [
       back: '/items/psp-daxter/back.jpg',
       spine: '/items/psp-daxter/spine.jpg',
     },
+    contents: [
+      { src: '/items/psp-daxter/manual.jpg', label: 'Manual' },
+    ],
   },
   {
     id: 'psp-gta-lcs',
@@ -51,6 +54,10 @@ export const ITEMS = [
       back: '/items/psp-gta-lcs/back.jpg',
       spine: '/items/psp-gta-lcs/spine.jpg',
     },
+    contents: [
+      { src: '/items/psp-gta-lcs/manual.jpg', label: 'Manual' },
+      { src: '/items/psp-gta-lcs/map.jpg', label: 'Map' },
+    ],
   },
   {
     id: 'psp-monster-hunter-3rd',
@@ -71,6 +78,9 @@ export const ITEMS = [
       back: '/items/psp-monster-hunter-3rd/back.jpg',
       spine: '/items/psp-monster-hunter-3rd/spine.jpg',
     },
+    contents: [
+      { src: '/items/psp-monster-hunter-3rd/manual.jpg', label: 'Manual' },
+    ],
   },
   {
     id: 'psp-beaterator',
@@ -92,6 +102,9 @@ export const ITEMS = [
       back: '/items/psp-beaterator/back.jpg',
       spine: '/items/psp-beaterator/spine.jpg',
     },
+    contents: [
+      { src: '/items/psp-beaterator/manual.jpg', label: 'Manual' },
+    ],
   },
   {
     id: 'psp-nfs-carbon',
@@ -112,6 +125,9 @@ export const ITEMS = [
       back: '/items/psp-nfs-carbon/back.jpg',
       spine: '/items/psp-nfs-carbon/spine.jpg',
     },
+    contents: [
+      { src: '/items/psp-nfs-carbon/manual.jpg', label: 'Manual' },
+    ],
   },
   {
     id: 'psp-wipeout-pure',
@@ -123,7 +139,7 @@ export const ITEMS = [
     platform: 'PSP',
     region: 'PAL',
     serial: 'UCES-00001',
-    includes: 'Case, UMD, manual',
+    includes: 'Case, UMD, manual, soundtrack leaflet, PSP leaflet',
     condition: 'Clean',
     model: 'psp-umd-case',
     cover: '/items/psp-wipeout-pure/cover.jpg',
@@ -132,6 +148,11 @@ export const ITEMS = [
       back: '/items/psp-wipeout-pure/back.jpg',
       spine: '/items/psp-wipeout-pure/spine.jpg',
     },
+    contents: [
+      { src: '/items/psp-wipeout-pure/manual.jpg', label: 'Manual' },
+      { src: '/items/psp-wipeout-pure/soundtrack-leaflet.jpg', label: 'Soundtrack leaflet' },
+      { src: '/items/psp-wipeout-pure/psp-leaflet.jpg', label: 'PSP leaflet' },
+    ],
   },
   {
     id: 'psp-fifa-07',
@@ -152,6 +173,9 @@ export const ITEMS = [
       back: '/items/psp-fifa-07/back.jpg',
       spine: '/items/psp-fifa-07/spine.jpg',
     },
+    contents: [
+      { src: '/items/psp-fifa-07/manual.jpg', label: 'Manual' },
+    ],
   },
 ]
 
