@@ -4,13 +4,13 @@ export const TEMPLATES = {
     kind: 'case',
     name: 'PS2 DVD keep case',
 
-    widthMm: 135,
-    heightMm: 190,
-    depthMm: 14,
+    widthMm: 128.9,
+    heightMm: 182.8,
+    depthMm: 14.4,
 
-    insertWidthMm: 273,
-    insertHeightMm: 183,
-    spineWidthMm: 14,
+    insertWidthMm: 271.6,
+    insertHeightMm: 182.8,
+    spineWidthMm: 14.4,
 
     viewerConfig: {
       caseColor: '#1b1c20',

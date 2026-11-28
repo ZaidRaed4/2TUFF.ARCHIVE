@@ -210,8 +210,14 @@
   filter: drop-shadow(5px 9px 7px rgba(0, 0, 0, 0.35));
 }
 
-.box-piece.is-disc {
+.box-piece.is-disc,
+.box-piece.is-cd {
   align-self: center;
+}
+
+.box-piece.is-cd img {
+  height: min(34vh, 340px);
+  filter: drop-shadow(4px 7px 6px rgba(0, 0, 0, 0.35));
 }
 
 .box-piece.is-disc img {
@@ -229,6 +235,10 @@
 
 .box-table.is-crowded .box-piece.is-disc img {
   height: min(17vh, 165px);
+}
+
+.box-table.is-crowded .box-piece.is-cd img {
+  height: min(26vh, 262px);
 }
 
 .box-label {
@@ -470,6 +480,16 @@
 .box-flip.is-disc {
   height: min(62vh, 560px);
   aspect-ratio: 1;
+}
+
+.box-flip.is-cd {
+  height: min(78vh, 720px, 92vw);
+  aspect-ratio: 1;
+}
+
+.box-flip.is-postcard {
+  height: min(70vh, 135vw);
+  aspect-ratio: 0.68;
 }
 
 .box-flip.is-poster {
