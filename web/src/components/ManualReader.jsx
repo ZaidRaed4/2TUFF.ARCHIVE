@@ -14,10 +14,10 @@ function useNarrow() {
   return narrow
 }
 
-function spreadsFor(count, narrow) {
+function spreadsFor(count, narrow, coverless) {
   if (narrow) return Array.from({ length: count }, (_, i) => [i, null])
-  const list = [[null, 0]]
-  for (let i = 1; i < count; i += 2) list.push([i, i + 1 < count ? i + 1 : null])
+  const list = coverless ? [] : [[null, 0]]
+  for (let i = coverless ? 0 : 1; i < count; i += 2) list.push([i, i + 1 < count ? i + 1 : null])
   return list
 }
 
@@ -30,9 +30,9 @@ function Page({ src, title, number }) {
   )
 }
 
-export default function ManualReader({ title, pages, onClose }) {
+export default function ManualReader({ title, pages, coverless = false, onClose }) {
   const narrow = useNarrow()
-  const spreads = useMemo(() => spreadsFor(pages.length, narrow), [pages.length, narrow])
+  const spreads = useMemo(() => spreadsFor(pages.length, narrow, coverless), [pages.length, narrow, coverless])
   const [at, setAt] = useState(0)
   const [turning, setTurning] = useState(null)
   const [ratio, setRatio] = useState(0.5)

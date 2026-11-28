@@ -47,7 +47,14 @@ const BoxContents = forwardRef(function BoxContents({ item }, ref) {
         ))}
       </div>
 
-      {reading && <ManualReader title={item.title} pages={reading.pages} onClose={() => setReading(null)} />}
+      {reading && (
+        <ManualReader
+          title={item.title}
+          pages={reading.pages}
+          coverless={reading.coverless}
+          onClose={() => setReading(null)}
+        />
+      )}
 
       {open && (
         <div className="box-zoom" onClick={() => setOpen(null)}>
