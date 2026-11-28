@@ -33,7 +33,7 @@ export default function About() {
         <section className="about-page about-left">
           <div className="about-running">
             <span>2TUFF</span>
-            <span>INSTRUCTION BOOKLET</span>
+            <span>INSTRUCTION MANUAL</span>
           </div>
           <div className="about-body">
             <h1 className="about-title">ABOUT</h1>

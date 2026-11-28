@@ -19,6 +19,26 @@ export const TEMPLATES = {
     },
   },
 
+  'ps3-bluray-case': {
+    slug: 'ps3-bluray-case',
+    kind: 'case',
+    name: 'PS3 Blu-ray keep case',
+
+    widthMm: 128.7,
+    heightMm: 149.2,
+    depthMm: 13.7,
+
+    insertWidthMm: 271.5,
+    insertHeightMm: 149.2,
+    spineWidthMm: 13.7,
+
+    viewerConfig: {
+      caseColor: '#1b1c20',
+      clearcoat: 0.7,
+      clearcoatRoughness: 0.08,
+    },
+  },
+
   'psp-umd-case': {
     slug: 'psp-umd-case',
     kind: 'case',
