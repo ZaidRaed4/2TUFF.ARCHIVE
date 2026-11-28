@@ -210,6 +210,27 @@
   filter: drop-shadow(5px 9px 7px rgba(0, 0, 0, 0.35));
 }
 
+.box-piece.is-disc {
+  align-self: center;
+}
+
+.box-piece.is-disc img {
+  height: min(22vh, 210px);
+  filter: drop-shadow(4px 7px 6px rgba(0, 0, 0, 0.35));
+}
+
+.box-table.is-crowded {
+  gap: 40px 3.5%;
+}
+
+.box-table.is-crowded .box-piece img {
+  height: min(40vh, 400px);
+}
+
+.box-table.is-crowded .box-piece.is-disc img {
+  height: min(17vh, 165px);
+}
+
 .box-label {
   margin-top: 16px;
   padding: 4px 10px 2px;
@@ -430,6 +451,59 @@
   justify-content: center;
   background: rgba(5, 10, 40, 0.88);
   cursor: zoom-out;
+}
+
+.box-zoom:has(.box-flip) {
+  flex-direction: column;
+  gap: 22px;
+}
+
+.box-flip {
+  position: relative;
+  height: 70vh;
+  aspect-ratio: 0.5;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.3, 0.1, 0.2, 1);
+  perspective: 2000px;
+}
+
+.box-flip.is-disc {
+  height: min(62vh, 560px);
+  aspect-ratio: 1;
+}
+
+.box-flip.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.box-zoom .box-flip img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: contain;
+  box-shadow: none;
+  filter: drop-shadow(0 12px 30px rgba(0, 0, 0, 0.5));
+  backface-visibility: hidden;
+}
+
+.box-zoom .box-flip .box-flip-back {
+  transform: rotateY(180deg);
+}
+
+.box-flip-button {
+  padding: 6px 16px;
+  border: 2px solid var(--yellow);
+  background: none;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.box-flip-button:hover {
+  background: rgba(255, 216, 58, 0.15);
 }
 
 .box-zoom img {

@@ -31,6 +31,7 @@ export const ITEMS = [
       spine: '/items/psp-daxter/spine.jpg',
     },
     contents: [
+      { src: '/items/psp-daxter/umd-front.webp', back: '/items/psp-daxter/umd-back.webp', label: 'UMD', kind: 'disc' },
       {
         src: '/items/psp-daxter/manual.jpg',
         label: 'Manual',
@@ -107,7 +108,12 @@ export const ITEMS = [
       spine: '/items/psp-beaterator/spine.jpg',
     },
     contents: [
-      { src: '/items/psp-beaterator/manual.jpg', label: 'Manual' },
+      { src: '/items/psp-beaterator/umd-front.webp', back: '/items/psp-beaterator/umd-back.webp', label: 'UMD', kind: 'disc' },
+      {
+        src: '/items/psp-beaterator/manual.jpg',
+        label: 'Manual',
+        pages: Array.from({ length: 30 }, (_, i) => `/items/psp-beaterator/manual/${String(i + 1).padStart(2, '0')}.jpg`),
+      },
     ],
   },
   {
@@ -153,9 +159,18 @@ export const ITEMS = [
       spine: '/items/psp-wipeout-pure/spine.jpg',
     },
     contents: [
-      { src: '/items/psp-wipeout-pure/manual.jpg', label: 'Manual' },
+      { src: '/items/psp-wipeout-pure/umd-front.webp', back: '/items/psp-wipeout-pure/umd-back.webp', label: 'UMD', kind: 'disc' },
+      {
+        src: '/items/psp-wipeout-pure/manual.jpg',
+        label: 'Manual',
+        pages: Array.from({ length: 24 }, (_, i) => `/items/psp-wipeout-pure/manual/${String(i + 1).padStart(2, '0')}.jpg`),
+      },
       { src: '/items/psp-wipeout-pure/soundtrack-leaflet.jpg', label: 'Soundtrack leaflet' },
-      { src: '/items/psp-wipeout-pure/psp-leaflet.jpg', label: 'PSP leaflet' },
+      {
+        src: '/items/psp-wipeout-pure/psp-leaflet.jpg',
+        label: 'PSP leaflet',
+        pages: Array.from({ length: 4 }, (_, i) => `/items/psp-wipeout-pure/psp-leaflet/${String(i + 1).padStart(2, '0')}.jpg`),
+      },
     ],
   },
   {
