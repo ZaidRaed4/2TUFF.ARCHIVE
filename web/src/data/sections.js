@@ -3,7 +3,7 @@ export const SECTIONS = [
   { number: '01', slug: 'games', name: 'Games', byPlatform: true },
   { number: '02', slug: 'consoles', name: 'Consoles', byPlatform: true },
   { number: '03', slug: 'cards', name: 'Cards' },
-  { number: '04', slug: 'odd-stuff', name: 'Odd Stuff' },
+  { number: '04', slug: 'others', name: 'Others' },
 ]
 
 export const FEATURED = SECTIONS[0]

@@ -1,12 +1,13 @@
 import { useEffect, useRef } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import BoxContents from '../components/BoxContents.jsx'
+import GreatestHits from '../components/GreatestHits.jsx'
 import ItemArt from '../components/ItemArt.jsx'
 import Price from '../components/Price.jsx'
 import ItemViewer from '../viewer/ItemViewer.jsx'
 import { TEMPLATES } from '../viewer/templates.js'
 import { findSection, sectionPath } from '../data/sections.js'
-import { findItem, hasNeighbors, itemPath, neighborItem } from '../data/items.js'
+import { findItem, hasNeighbors, itemLabel, itemPath, neighborItem } from '../data/items.js'
 import './store.css'
 import './item.css'
 
@@ -36,6 +37,7 @@ export default function Item() {
   const prev = neighborItem(item, -1)
   const next = neighborItem(item, 1)
   const template = item.model && TEMPLATES[item.model]
+  const label = itemLabel(item)
 
   return (
     <div className="page item-page">
@@ -68,6 +70,12 @@ export default function Item() {
         </div>
 
         <div className="item-info">
+          {(label || item.greatestHits) && (
+            <div className="item-stickers">
+              {label && <span className={`tile-sticker is-${label.slug}`}>{label.name.toUpperCase()}</span>}
+              {item.greatestHits && <GreatestHits />}
+            </div>
+          )}
           <h1 className="item-title glow-white">{item.title}</h1>
           <p className="item-only glow-yellow">ONLY</p>
           <Price amount={item.price} className="item-price glow-yellow" />

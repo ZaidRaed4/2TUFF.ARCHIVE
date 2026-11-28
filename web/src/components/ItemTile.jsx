@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom'
 import ItemArt from './ItemArt.jsx'
+import GreatestHits from './GreatestHits.jsx'
 import Price from './Price.jsx'
 import { itemPath, itemLabel, soldLabel } from '../data/items.js'
 
@@ -14,6 +15,7 @@ export default function ItemTile({ item, spotlight = false }) {
       </div>
       <div className="tile-info">
         {label && <span className={`tile-sticker is-${label.slug}`}>{label.name.toUpperCase()}</span>}
+        {item.greatestHits && <GreatestHits />}
         <h3 className="tile-name glow-white">{item.title}</h3>
         <p className="tile-note glow-white">{item.note}</p>
         <p className="tile-only glow-yellow">{item.soldOn ? `AIRED ${soldLabel(item)} • SOLD FOR` : 'ONLY'}</p>

@@ -68,6 +68,29 @@
   pointer-events: none;
 }
 
+.item-stickers {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 14px;
+}
+
+.item-stickers .tile-sticker,
+.item-stickers .gh-label {
+  position: static;
+  font-size: 18px;
+}
+
+.item-stickers .tile-sticker {
+  padding: 5px 12px;
+}
+
+.item-stickers .gh-label {
+  padding: 3px 10px;
+  transform: rotate(2deg);
+}
+
 .item-title {
   margin: 0;
   font-family: 'Archivo Black', sans-serif;
@@ -552,6 +575,11 @@
   .item-burst {
     width: 96px;
     height: 96px;
+    font-size: 14px;
+  }
+
+  .item-stickers .tile-sticker,
+  .item-stickers .gh-label {
     font-size: 14px;
   }
 

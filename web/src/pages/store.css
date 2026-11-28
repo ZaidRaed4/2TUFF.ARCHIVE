@@ -339,6 +339,28 @@
   color: var(--ink);
 }
 
+.gh-label {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  z-index: 1;
+  padding: 2px 8px;
+  border: 2px solid #e8262e;
+  background: #fff;
+  color: #e8262e;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+  transform: rotate(-3deg);
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, 0.35);
+}
+
+.tile-sticker + .gh-label {
+  top: 50px;
+  transform: rotate(2deg);
+}
+
 .store-grid.is-spotlight {
   grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 24px;
@@ -364,10 +386,12 @@
   height: clamp(240px, calc(100vh - 500px), 480px);
 }
 
-.tile-spotlight .tile-sticker {
+.tile-spotlight .tile-sticker,
+.tile-spotlight .gh-label {
   position: static;
   display: inline-block;
   margin-top: 14px;
+  margin-right: 10px;
   margin-bottom: 10px;
 }
 
@@ -661,6 +685,17 @@
     left: 8px;
     font-size: 11px;
     padding: 3px 7px;
+  }
+
+  .gh-label {
+    top: 8px;
+    left: 8px;
+    font-size: 11px;
+    padding: 1px 5px;
+  }
+
+  .tile-sticker + .gh-label {
+    top: 36px;
   }
 
   .store-grid.is-spotlight {
