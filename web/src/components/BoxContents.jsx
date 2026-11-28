@@ -54,7 +54,7 @@ const BoxContents = forwardRef(function BoxContents({ item }, ref) {
           {open.back ? (
             <>
               <div className={`box-flip${flipped ? ' is-flipped' : ''}${open.kind ? ` is-${open.kind}` : ''}`}>
-                <img src={open.src} alt={`${item.title} ${open.label} front`} />
+                <img src={open.full ?? open.src} alt={`${item.title} ${open.label} front`} />
                 <img className="box-flip-back" src={open.back} alt={`${item.title} ${open.label} back`} />
               </div>
               <button

@@ -60,8 +60,19 @@ export const ITEMS = [
       spine: '/items/psp-gta-lcs/spine.jpg',
     },
     contents: [
-      { src: '/items/psp-gta-lcs/manual.jpg', label: 'Manual' },
-      { src: '/items/psp-gta-lcs/map.jpg', label: 'Map' },
+      { src: '/items/psp-gta-lcs/umd-front.webp', back: '/items/psp-gta-lcs/umd-back.webp', label: 'UMD', kind: 'disc' },
+      {
+        src: '/items/psp-gta-lcs/manual.jpg',
+        label: 'Manual',
+        pages: Array.from({ length: 24 }, (_, i) => `/items/psp-gta-lcs/manual/${String(i + 1).padStart(2, '0')}.jpg`),
+      },
+      {
+        src: '/items/psp-gta-lcs/map.jpg',
+        full: '/items/psp-gta-lcs/map-poster.jpg',
+        back: '/items/psp-gta-lcs/map-city.jpg',
+        label: 'Map',
+        kind: 'poster',
+      },
     ],
   },
   {
@@ -74,7 +85,7 @@ export const ITEMS = [
     platform: 'PSP',
     region: 'NTSC-J',
     serial: 'ULJM-05800',
-    includes: 'Case, UMD, manual',
+    includes: 'Case, UMD, manual, leaflet',
     condition: 'Clean',
     model: 'psp-umd-case',
     cover: '/items/psp-monster-hunter-3rd/cover.jpg',
@@ -84,7 +95,17 @@ export const ITEMS = [
       spine: '/items/psp-monster-hunter-3rd/spine.jpg',
     },
     contents: [
-      { src: '/items/psp-monster-hunter-3rd/manual.jpg', label: 'Manual' },
+      { src: '/items/psp-monster-hunter-3rd/umd-front.webp', back: '/items/psp-monster-hunter-3rd/umd-back.webp', label: 'UMD', kind: 'disc' },
+      {
+        src: '/items/psp-monster-hunter-3rd/manual.jpg',
+        label: 'Manual',
+        pages: Array.from({ length: 70 }, (_, i) => `/items/psp-monster-hunter-3rd/manual/${String(i + 1).padStart(2, '0')}.jpg`),
+      },
+      {
+        src: '/items/psp-monster-hunter-3rd/leaflet.jpg',
+        label: 'Leaflet',
+        pages: Array.from({ length: 2 }, (_, i) => `/items/psp-monster-hunter-3rd/leaflet/${String(i + 1).padStart(2, '0')}.jpg`),
+      },
     ],
   },
   {
@@ -136,7 +157,12 @@ export const ITEMS = [
       spine: '/items/psp-nfs-carbon/spine.jpg',
     },
     contents: [
-      { src: '/items/psp-nfs-carbon/manual.jpg', label: 'Manual' },
+      { src: '/items/psp-nfs-carbon/umd-front.webp', back: '/items/psp-nfs-carbon/umd-back.webp', label: 'UMD', kind: 'disc' },
+      {
+        src: '/items/psp-nfs-carbon/manual.jpg',
+        label: 'Manual',
+        pages: Array.from({ length: 16 }, (_, i) => `/items/psp-nfs-carbon/manual/${String(i + 1).padStart(2, '0')}.jpg`),
+      },
     ],
   },
   {
@@ -193,7 +219,12 @@ export const ITEMS = [
       spine: '/items/psp-fifa-07/spine.jpg',
     },
     contents: [
-      { src: '/items/psp-fifa-07/manual.jpg', label: 'Manual' },
+      { src: '/items/psp-fifa-07/umd-front.webp', back: '/items/psp-fifa-07/umd-back.webp', label: 'UMD', kind: 'disc' },
+      {
+        src: '/items/psp-fifa-07/manual.jpg',
+        label: 'Manual',
+        pages: Array.from({ length: 32 }, (_, i) => `/items/psp-fifa-07/manual/${String(i + 1).padStart(2, '0')}.jpg`),
+      },
     ],
   },
   {

@@ -472,6 +472,12 @@
   aspect-ratio: 1;
 }
 
+.box-flip.is-poster {
+  width: min(94vw, 104vh);
+  height: 80vh;
+  aspect-ratio: auto;
+}
+
 .box-flip.is-flipped {
   transform: rotateY(180deg);
 }
