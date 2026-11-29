@@ -5,6 +5,8 @@ import GreatestHits from '../components/GreatestHits.jsx'
 import ItemArt from '../components/ItemArt.jsx'
 import Price from '../components/Price.jsx'
 import ItemViewer from '../viewer/ItemViewer.jsx'
+import BoxButton from '../box/BoxButton.jsx'
+import { useBox } from '../box/BoxContext.jsx'
 import { TEMPLATES } from '../viewer/templates.js'
 import { findSection, sectionPath } from '../data/sections.js'
 import { findItem, hasNeighbors, itemLabel, itemPath, neighborItem } from '../data/items.js'
@@ -15,6 +17,7 @@ export default function Item() {
   const { section: slug, itemId } = useParams()
   const navigate = useNavigate()
   const boxRef = useRef(null)
+  const box = useBox()
   const section = findSection(slug)
   const item = findItem(itemId)
 
@@ -22,6 +25,7 @@ export default function Item() {
     const onKey = (event) => {
       if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
       if (event.altKey || event.ctrlKey || event.metaKey) return
+      if (event.target.closest?.('input, textarea, select')) return
       const current = findItem(window.location.pathname.split('/').pop())
       if (!current) return
       navigate(itemPath(neighborItem(current, event.key === 'ArrowRight' ? 1 : -1)))
@@ -38,6 +42,7 @@ export default function Item() {
   const next = neighborItem(item, 1)
   const template = item.model && TEMPLATES[item.model]
   const label = itemLabel(item)
+  const inBox = box.has(item.id)
 
   return (
     <div className="page item-page">
@@ -58,6 +63,7 @@ export default function Item() {
             <span>{item.platform.toUpperCase()}</span>
           )}
         </nav>
+        <BoxButton className="item-box-button" />
       </header>
 
       <div className="item-wrap">
@@ -67,11 +73,13 @@ export default function Item() {
             1 OF
             <br />1
           </div>
+          {item.onHold && <div className="item-hold-stamp">ON HOLD</div>}
         </div>
 
         <div className="item-info">
-          {(label || item.greatestHits) && (
+          {(item.onHold || label || item.greatestHits) && (
             <div className="item-stickers">
+              {item.onHold && <span className="tile-sticker is-hold">ON HOLD</span>}
               {label && <span className={`tile-sticker is-${label.slug}`}>{label.name.toUpperCase()}</span>}
               {item.greatestHits && <GreatestHits />}
             </div>
@@ -90,7 +98,25 @@ export default function Item() {
               </>
             )}
           </p>
-          <div className="item-hot">PURCHASE</div>
+          {item.onHold ? (
+            <>
+              <button type="button" className="item-hot" disabled>
+                ON HOLD
+              </button>
+              <p className="item-fine glow-white">Someone is buying this one. If the deal falls through it comes back.</p>
+            </>
+          ) : (
+            <>
+              <button
+                type="button"
+                className={`item-hot${inBox ? ' is-in' : ''}`}
+                onClick={() => (inBox ? box.setOpen(true) : box.add(item))}
+              >
+                {inBox ? 'IN YOUR BOX ✓' : 'ADD TO BOX'}
+              </button>
+              {inBox && <p className="item-fine glow-white">Keep shopping, or open your box to send the order.</p>}
+            </>
+          )}
         </div>
       </div>
 

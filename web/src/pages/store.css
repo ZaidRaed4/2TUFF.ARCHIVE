@@ -329,6 +329,21 @@
   color: #fff;
 }
 
+.tile-sticker.is-hold {
+  background: var(--yellow);
+  color: var(--ink);
+  outline: 2px dashed var(--ink);
+  outline-offset: -5px;
+}
+
+.tile.is-hold .tile-art > :first-child {
+  filter: saturate(0.55) brightness(0.8);
+}
+
+.tile.is-hold .tile-price {
+  opacity: 0.55;
+}
+
 .tile-sticker.is-rare {
   background: #8a2be2;
   color: #fff;

@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, Navigate, NavLink, useNavigate, useParams, useSearchParams } from 'react-router-dom'
 import ItemTile from '../components/ItemTile.jsx'
 import Ticker from '../components/Ticker.jsx'
+import BoxButton from '../box/BoxButton.jsx'
 import { FEATURED, SECTIONS, findSection, neighborSection, platformSlug, sectionPath } from '../data/sections.js'
 import Price from '../components/Price.jsx'
 import { featuredItems, itemPath, itemsInSection, searchItems } from '../data/items.js'
@@ -135,7 +136,7 @@ export default function Store() {
     const onKey = (event) => {
       if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return
       if (event.altKey || event.ctrlKey || event.metaKey) return
-      if (event.target.closest?.('input, textarea')) return
+      if (event.target.closest?.('input, textarea, select')) return
       const current = window.location.pathname.split('/')[2]
       if (!findSection(current)) return
       const step = event.key === 'ArrowRight' ? 1 : -1
@@ -186,6 +187,7 @@ export default function Store() {
                 &times;
               </button>
             )}
+            <BoxButton />
           </div>
         </div>
       </header>
