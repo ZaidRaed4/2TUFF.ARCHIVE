@@ -237,11 +237,16 @@
   left: 5%;
   z-index: 6;
   width: 47%;
-  padding: 1.2em 2.8em 1em 1.1em;
-  background: #fbfaf5 repeating-linear-gradient(to bottom, transparent 0 1.55em, rgba(64, 110, 200, 0.25) 1.55em calc(1.55em + 1px));
-  font-family: ui-monospace, 'Cascadia Mono', Consolas, 'SF Mono', Menlo, 'Courier New', monospace;
+  /* One paper line per line of text. --rule is how far down its line of text each paper line sits, just under the letters. */
+  --line: 1.6em;
+  --rule: 1.24em;
+  --top: 1.2em;
+  padding: var(--top) 2.8em 1em 1.1em;
+  background: linear-gradient(to top, rgba(64, 110, 200, 0.4) 1px, transparent 1px) 0 calc(var(--top) + var(--rule) - var(--line)) / 100% var(--line) #fbfaf5;
+  font-family: 'Cascadia Mono', monospace;
   font-size: 0.86em;
-  line-height: 1.55em;
+  font-weight: 600;
+  line-height: var(--line);
   transform: rotate(-1.5deg);
   box-shadow: 0.15em 0.3em 0.4em rgba(0, 0, 0, 0.28);
 }
@@ -251,7 +256,7 @@
 }
 
 .about-note p + p {
-  margin-top: 1.55em;
+  margin-top: var(--line);
 }
 
 .about-note .tape {

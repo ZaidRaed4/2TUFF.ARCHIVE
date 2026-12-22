@@ -1,7 +1,7 @@
 import { SHOP } from './shop.js'
 
 export const ABOUT = {
-  description: "games, consoles, handhelds and cards type shi.",
+  description: "games, consoles, handhelds and stuff.",
   // Leave out `link` for contacts that are coming soon.
   contacts: [
     {
@@ -16,7 +16,8 @@ export const ABOUT = {
     { icon: 'youtube', shape: 'square', label: 'YouTube', value: 'soon' },
   ],
   story: [
-    'Random words to fill up space n shi gotta think of later cuz i cant focus on one thing at a time type shi anyways word word word six seven six seven.',
+    'PUBLIC SERVICE ANNOUNCEMENT:',
+    'IF ANYONE GOT ANY PHYSICAL COPIES OF LITTLE BIG PLANET, LET ME KNOW',
   ],
 }
 

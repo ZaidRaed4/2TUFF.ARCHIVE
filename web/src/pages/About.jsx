@@ -2,6 +2,7 @@ import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import ContactPads from '../components/ContactPads.jsx'
 import { ABOUT, PHOTOS } from '../data/about.js'
+import '@fontsource/cascadia-mono/latin-600.css'
 import './about.css'
 
 function Cutout({ photo, className, tape = false }) {
