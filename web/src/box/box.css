@@ -260,41 +260,73 @@
 .boxsheet-sends {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 10px;
+  gap: 16px;
 }
 
-.boxsheet-sends .boxsheet-send {
-  padding: 14px 8px;
-  font-size: 16px;
-}
-
+/* The solid shadow is the button's depth: pressing slides the button onto it. */
 .boxsheet-send {
-  padding: 14px;
+  --depth: 5px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin: 0 var(--depth) var(--depth) 0;
+  padding: 11px 14px;
   border: 4px solid var(--ink);
-  background: #1fa855;
+  background: #1a9449;
+  box-shadow: var(--depth) var(--depth) 0 var(--ink);
   color: #fff;
+  font-family: 'Archivo Narrow', sans-serif;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  line-height: 1.15;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.08s ease-out, box-shadow 0.08s ease-out, background 0.12s;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.boxsheet-send svg {
+  flex: none;
+  width: 36px;
+}
+
+.boxsheet-send b {
+  display: block;
   font-family: 'Archivo Black', sans-serif;
   font-size: 20px;
-  cursor: pointer;
-}
-
-.boxsheet-send:hover:not(:disabled) {
-  background: #178a45;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 .boxsheet-send.is-instagram {
   background: #c62a7c;
-  text-align: center;
-  text-decoration: none;
+}
+
+.boxsheet-send:hover:not(:disabled) {
+  background: #147a3b;
 }
 
 .boxsheet-send.is-instagram:hover:not(:disabled) {
   background: #a31f64;
 }
 
+.boxsheet-send:focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 2px;
+}
+
+.boxsheet-send:active:not(:disabled) {
+  transform: translate(var(--depth), var(--depth));
+  box-shadow: 0 0 0 var(--ink);
+}
+
 .boxsheet-send:disabled,
 .boxsheet-send.is-instagram:disabled {
+  border-color: #8f94b3;
   background: #b9bdd3;
+  box-shadow: var(--depth) var(--depth) 0 #8f94b3;
   cursor: not-allowed;
 }
 

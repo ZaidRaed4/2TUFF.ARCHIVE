@@ -1,3 +1,4 @@
+import AppIcon from '../components/AppIcon.jsx'
 import { instagramLink } from './order.js'
 import './box.css'
 
@@ -5,10 +6,16 @@ export function SendButtons({ sender, ready }) {
   return (
     <div className="boxsheet-sends">
       <button type="submit" className="boxsheet-send" disabled={!ready}>
-        SEND ON WHATSAPP
+        <AppIcon name="whatsapp" />
+        <span>
+          SEND ON <b>WHATSAPP</b>
+        </span>
       </button>
       <button type="button" className="boxsheet-send is-instagram" disabled={!ready} onClick={sender.sendInstagram}>
-        SEND ON INSTAGRAM
+        <AppIcon name="instagram" />
+        <span>
+          SEND ON <b>INSTAGRAM</b>
+        </span>
       </button>
     </div>
   )
@@ -40,7 +47,8 @@ export function SentNotice({ sender, noun, after, children }) {
             onFocus={(event) => event.target.select()}
           />
           <a className="boxsheet-send is-instagram" href={instagramLink()} target="_blank" rel="noopener noreferrer">
-            OPEN INSTAGRAM CHAT
+            <AppIcon name="instagram" />
+            <b>OPEN INSTAGRAM CHAT</b>
           </a>
         </>
       )}
