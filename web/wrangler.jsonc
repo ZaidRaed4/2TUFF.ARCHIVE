@@ -1,0 +1,9 @@
+{
+  "name": "2tuff-archive",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    // Any address without its own file loads index.html, so links to store pages work.
+    "not_found_handling": "single-page-application"
+  }
+}
