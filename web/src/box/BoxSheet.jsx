@@ -4,7 +4,7 @@ import Price from '../components/Price.jsx'
 import { itemPath } from '../data/items.js'
 import { SHOP } from '../data/shop.js'
 import { useBox } from './BoxContext.jsx'
-import { deliveryCost, itemsTotal, orderMessage, whatsappLink } from './order.js'
+import { deliveryCost, instagramLink, itemsTotal, orderMessage, whatsappLink } from './order.js'
 import './box.css'
 
 function Choice({ name, value, options, onPick }) {
@@ -30,7 +30,8 @@ function Choice({ name, value, options, onPick }) {
 export default function BoxSheet() {
   const box = useBox()
   const { items, form } = box
-  const [sent, setSent] = useState(false)
+  const [sent, setSent] = useState(null)
+  const [copied, setCopied] = useState(false)
   const close = () => box.setOpen(false)
 
   useEffect(() => {
@@ -51,7 +52,22 @@ export default function BoxSheet() {
     event.preventDefault()
     if (!ready) return
     window.open(whatsappLink(orderMessage(items, form)), '_blank', 'noopener')
-    setSent(true)
+    setSent('whatsapp')
+  }
+
+  const copyOrder = async () => {
+    try {
+      await navigator.clipboard.writeText(orderMessage(items, form))
+      setCopied(true)
+    } catch {
+      setCopied(false)
+    }
+  }
+
+  const sendInstagram = () => {
+    if (!ready) return
+    copyOrder()
+    setSent('instagram')
   }
 
   return (
@@ -66,11 +82,39 @@ export default function BoxSheet() {
 
         {sent ? (
           <div className="boxsheet-body">
-            <p className="boxsheet-big">ORDER READY IN WHATSAPP</p>
-            <p className="boxsheet-text">
-              Hit send in WhatsApp and we will reply to confirm. Once confirmed your items go ON HOLD for you.
-            </p>
+            {sent === 'whatsapp' ? (
+              <>
+                <p className="boxsheet-big">ORDER READY IN WHATSAPP</p>
+                <p className="boxsheet-text">
+                  Hit send in WhatsApp and we will reply to confirm. Once confirmed your items go ON HOLD for you.
+                </p>
+              </>
+            ) : (
+              <>
+                <p className="boxsheet-big">{copied ? 'ORDER COPIED' : 'COPY YOUR ORDER'}</p>
+                <p className="boxsheet-text">
+                  {copied ? 'Open' : 'Copy the order below, then open'} our Instagram chat, paste it and hit send. We will
+                  reply to confirm. Once confirmed your items go ON HOLD for you.
+                </p>
+                <textarea
+                  className="boxsheet-order"
+                  value={orderMessage(items, form)}
+                  readOnly
+                  rows={7}
+                  aria-label="Your order message"
+                  onFocus={(event) => event.target.select()}
+                />
+                <a className="boxsheet-send is-instagram" href={instagramLink()} target="_blank" rel="noopener noreferrer">
+                  OPEN INSTAGRAM CHAT
+                </a>
+              </>
+            )}
             <div className="boxsheet-row">
+              {sent === 'instagram' && (
+                <button type="button" className="boxsheet-ghost" onClick={copyOrder}>
+                  {copied ? 'COPY AGAIN' : 'COPY ORDER'}
+                </button>
+              )}
               <button
                 type="button"
                 className="boxsheet-ghost"
@@ -81,7 +125,7 @@ export default function BoxSheet() {
               >
                 EMPTY MY BOX
               </button>
-              <button type="button" className="boxsheet-ghost" onClick={() => setSent(false)}>
+              <button type="button" className="boxsheet-ghost" onClick={() => setSent(null)}>
                 BACK TO BOX
               </button>
             </div>
@@ -174,9 +218,14 @@ export default function BoxSheet() {
               </div>
             </div>
 
-            <button type="submit" className="boxsheet-send" disabled={!ready}>
-              SEND ORDER ON WHATSAPP
-            </button>
+            <div className="boxsheet-sends">
+              <button type="submit" className="boxsheet-send" disabled={!ready}>
+                SEND ON WHATSAPP
+              </button>
+              <button type="button" className="boxsheet-send is-instagram" disabled={!ready} onClick={sendInstagram}>
+                SEND ON INSTAGRAM
+              </button>
+            </div>
             <p className="boxsheet-fine">
               {ready ? 'Nothing is charged here. We reply to confirm your order.' : 'Add your name and phone to send.'}
             </p>

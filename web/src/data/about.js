@@ -1,7 +1,9 @@
+import { SHOP } from './shop.js'
+
 export const ABOUT = {
   description: "games, consoles, handhelds and cards type shi.",
   contacts: [
-    { label: 'Instagram', value: '@2tuff' },
+    { label: 'Instagram', value: `@${SHOP.instagram}` },
     { label: 'TikTok', value: '@2tuff' },
     { label: 'YouTube', value: 'soon' },
     { label: 'Email', value: 'soon' },
