@@ -304,8 +304,7 @@ export const ITEMS = [
       {
         src: '/items/ps2-resident-evil-4/manual.jpg',
         label: 'Manual',
-        coverless: true,
-        pages: Array.from({ length: 18 }, (_, i) => `/items/ps2-resident-evil-4/manual/${String(i + 1).padStart(2, '0')}.jpg`),
+        pages: Array.from({ length: 20 }, (_, i) => `/items/ps2-resident-evil-4/manual/${String(i + 1).padStart(2, '0')}.jpg`),
       },
     ],
   },
