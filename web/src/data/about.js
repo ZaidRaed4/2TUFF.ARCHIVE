@@ -2,10 +2,18 @@ import { SHOP } from './shop.js'
 
 export const ABOUT = {
   description: "games, consoles, handhelds and cards type shi.",
+  // Leave out `link` for contacts that are coming soon.
   contacts: [
-    { label: 'Instagram', value: `@${SHOP.instagram}`, link: `https://www.instagram.com/${SHOP.instagram}/` },
-    { label: 'YouTube', value: 'soon' },
-    { label: 'Email', value: '2tuffstudio@gmail.com', link: 'mailto:2tuffstudio@gmail.com' },
+    {
+      icon: 'instagram',
+      shape: 'triangle',
+      label: 'Instagram',
+      value: `@${SHOP.instagram}`,
+      link: `https://www.instagram.com/${SHOP.instagram}/`,
+    },
+    { icon: 'whatsapp', shape: 'circle', label: 'WhatsApp', value: 'message us', link: `https://wa.me/${SHOP.whatsapp}` },
+    { icon: 'email', shape: 'cross', label: 'Email', value: '2tuffstudio@gmail.com', link: 'mailto:2tuffstudio@gmail.com' },
+    { icon: 'youtube', shape: 'square', label: 'YouTube', value: 'soon' },
   ],
   story: [
     'Random words to fill up space n shi gotta think of later cuz i cant focus on one thing at a time type shi anyways word word word six seven six seven.',

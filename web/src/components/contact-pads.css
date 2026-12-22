@@ -1,0 +1,157 @@
+/* Sized in em, so the pads scale with the about page. */
+.chunks {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5em 1em;
+  margin: 1.5em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* The pad's side wall. The face sits above it and drops down when pressed. */
+.chunk {
+  --lift: 0.75em;
+  --glow: #fff;
+  position: relative;
+  display: block;
+  height: 9.5em;
+  border-radius: 1.35em;
+  background: linear-gradient(90deg, #04050a, #11131b 10%, #0a0b11 50%, #11131b 90%, #04050a);
+  box-shadow:
+    0 0 0 0.1em rgba(5, 6, 10, 0.55),
+    0 0.25em 0.2em rgba(40, 32, 12, 0.35),
+    0 0.8em 1.1em rgba(40, 32, 12, 0.32);
+  color: #fff;
+  text-decoration: none;
+  outline: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.chunk.is-triangle {
+  --glow: #2fd3a0;
+}
+
+.chunk.is-circle {
+  --glow: #ff5a66;
+}
+
+.chunk.is-cross {
+  --glow: #74a2ff;
+}
+
+.chunk.is-square {
+  --glow: #f08fce;
+}
+
+.chunk-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  padding: 1em 1.05em 0.95em;
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse 90% 55% at 25% 0%, rgba(255, 255, 255, 0.2), transparent 100%),
+    linear-gradient(155deg, #565c70, #363a49 45%, #262935);
+  box-shadow:
+    inset 0 0.09em 0.06em rgba(255, 255, 255, 0.5),
+    inset 0.07em 0 0.06em rgba(255, 255, 255, 0.14),
+    inset 0 -0.08em 0.04em rgba(255, 255, 255, 0.24),
+    0 0.1em 0.05em rgba(0, 0, 0, 0.8);
+  transform: translateY(calc(var(--lift) * -1));
+  transition: transform 0.09s ease-out, box-shadow 0.09s ease-out;
+}
+
+.chunk-shape {
+  position: absolute;
+  top: -1.75em;
+  right: -1.65em;
+  width: 8em;
+  fill: none;
+  stroke: var(--glow);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  filter: drop-shadow(0 0.14em 0 rgba(0, 0, 0, 0.55));
+  transition: filter 0.15s, transform 0.2s ease-out;
+}
+
+.chunk-icon {
+  position: relative;
+  width: 2.3em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.chunk b {
+  position: relative;
+  margin-top: auto;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 1.2em;
+  font-weight: 400;
+  line-height: 1.15;
+  text-shadow: 0 0.08em 0 rgba(0, 0, 0, 0.6);
+}
+
+.chunk-value {
+  position: relative;
+  color: #d9deee;
+  font-size: 1.08em;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+a.chunk:hover .chunk-shape,
+a.chunk:focus-visible .chunk-shape {
+  filter: drop-shadow(0 0 0.3em var(--glow)) drop-shadow(0 0 1em var(--glow));
+  transform: scale(1.06) rotate(-4deg);
+}
+
+a.chunk:hover .chunk-value,
+a.chunk:focus-visible .chunk-value {
+  color: var(--yellow);
+}
+
+a.chunk:focus-visible {
+  box-shadow: 0 0 0 0.28em var(--yellow);
+}
+
+a.chunk:active .chunk-face {
+  transform: translateY(-0.08em);
+  box-shadow:
+    inset 0 0.2em 0.45em rgba(0, 0, 0, 0.65),
+    inset 0 -0.06em 0.08em rgba(255, 255, 255, 0.14);
+}
+
+/* Coming soon: switched off and already pushed in. */
+.chunk.is-soon {
+  cursor: default;
+}
+
+.is-soon .chunk-face {
+  background: linear-gradient(155deg, #2b2d36, #1c1e26);
+  box-shadow: inset 0 0.2em 0.5em rgba(0, 0, 0, 0.6);
+  transform: translateY(-0.1em);
+}
+
+.is-soon .chunk-shape {
+  opacity: 0.22;
+}
+
+.is-soon .chunk-icon,
+.is-soon b,
+.is-soon .chunk-value {
+  opacity: 0.45;
+}
+
+@media (max-width: 800px) {
+  .chunk b,
+  .chunk-value {
+    font-size: 1.24em;
+  }
+}

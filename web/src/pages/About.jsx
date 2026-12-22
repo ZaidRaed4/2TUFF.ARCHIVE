@@ -1,5 +1,6 @@
 import { useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
+import ContactPads from '../components/ContactPads.jsx'
 import { ABOUT, PHOTOS } from '../data/about.js'
 import './about.css'
 
@@ -39,23 +40,7 @@ export default function About() {
             <h1 className="about-title">ABOUT</h1>
             <p className="about-desc">{ABOUT.description}</p>
             <p className="about-label">CONTACT</p>
-            <ul className="about-contacts">
-              {ABOUT.contacts.map(({ label, value, link }) => (
-                <li key={label}>
-                  <span>{label.toUpperCase()}</span>
-                  <i />
-                  <span className={value === 'soon' ? 'is-soon' : ''}>
-                    {link ? (
-                      <a href={link} target={link.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
-                        {value}
-                      </a>
-                    ) : (
-                      value
-                    )}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <ContactPads contacts={ABOUT.contacts} />
           </div>
           <div className="about-tab">2TUFF</div>
           <p className="about-fine">

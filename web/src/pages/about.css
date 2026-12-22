@@ -81,7 +81,7 @@
 
 .about-body {
   position: absolute;
-  top: 22%;
+  top: 18%;
   left: 9%;
   right: 12%;
 }
@@ -107,47 +107,6 @@
   font-weight: 700;
   letter-spacing: 0.18em;
   opacity: 0.7;
-}
-
-.about-contacts {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.about-contacts li {
-  display: grid;
-  grid-template-columns: auto 1fr auto;
-  gap: 0.6em;
-  align-items: baseline;
-  padding: 0.38em 0;
-  font-family: 'Archivo Black', sans-serif;
-  font-size: 1.05em;
-}
-
-.about-contacts i {
-  border-bottom: 0.14em dotted rgba(6, 16, 63, 0.45);
-  transform: translateY(-0.25em);
-}
-
-.about-contacts span:last-child {
-  font-family: 'Archivo Narrow', sans-serif;
-  font-weight: 700;
-}
-
-.about-contacts a {
-  text-decoration: underline;
-  text-decoration-thickness: 0.1em;
-  text-underline-offset: 0.15em;
-}
-
-.about-contacts a:hover,
-.about-contacts a:focus-visible {
-  background: var(--yellow);
-}
-
-.about-contacts .is-soon {
-  opacity: 0.45;
 }
 
 .about-tab {
