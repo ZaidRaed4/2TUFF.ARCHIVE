@@ -121,9 +121,9 @@ export default function Item() {
                 className={`item-hot${inBox ? ' is-in' : ''}`}
                 onClick={() => (inBox ? box.setOpen(true) : box.add(item))}
               >
-                {inBox ? 'IN YOUR BOX ✓' : 'ADD TO BOX'}
+                {inBox ? 'IN YOUR CART ✓' : 'ADD TO CART'}
               </button>
-              {inBox && <p className="item-fine glow-white">Keep shopping, or open your box to send the order.</p>}
+              {inBox && <p className="item-fine glow-white">Keep shopping, or open your cart to send the order.</p>}
             </>
           )}
           <a className="item-ask glow-white" href={whatsappLink(askMessage(item))} target="_blank" rel="noopener noreferrer">

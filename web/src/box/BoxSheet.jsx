@@ -37,9 +37,9 @@ export default function BoxSheet() {
 
   return (
     <div className="boxsheet-veil" onClick={(event) => event.target === event.currentTarget && close()}>
-      <div className="boxsheet" role="dialog" aria-modal="true" aria-label="Your box">
+      <div className="boxsheet" role="dialog" aria-modal="true" aria-label="Your cart">
         <div className="boxsheet-head">
-          <span>YOUR BOX ({items.length})</span>
+          <span>YOUR CART ({items.length})</span>
           <button type="button" className="boxsheet-x" onClick={close} aria-label="Close">
             &times;
           </button>
@@ -56,16 +56,16 @@ export default function BoxSheet() {
                   close()
                 }}
               >
-                EMPTY MY BOX
+                EMPTY MY CART
               </button>
               <button type="button" className="boxsheet-ghost" onClick={sender.reset}>
-                BACK TO BOX
+                BACK TO CART
               </button>
             </SentNotice>
           </div>
         ) : items.length === 0 ? (
           <div className="boxsheet-body">
-            <p className="boxsheet-text">Your box is empty. Hit ADD TO BOX on anything you like.</p>
+            <p className="boxsheet-text">Your cart is empty. Hit ADD TO CART on anything you like.</p>
           </div>
         ) : (
           <form className="boxsheet-body" onSubmit={send}>
