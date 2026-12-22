@@ -46,9 +46,11 @@ function Pad({ icon, shape, label, value, link }) {
   return (
     <Tag className={`chunk is-${shape}${link ? '' : ' is-soon'}`} {...props}>
       <span className="chunk-face">
-        <svg className="chunk-shape" viewBox="0 0 24 24" aria-hidden="true">
-          {SHAPES[shape]}
-        </svg>
+        <span className="chunk-frame">
+          <svg className="chunk-shape" viewBox="0 0 24 24" aria-hidden="true">
+            {SHAPES[shape]}
+          </svg>
+        </span>
         <svg className="chunk-icon" viewBox="0 0 24 24" aria-hidden="true">
           {ICONS[icon]}
         </svg>

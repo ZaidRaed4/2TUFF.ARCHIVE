@@ -48,7 +48,6 @@
   inset: 0;
   display: flex;
   flex-direction: column;
-  overflow: hidden;
   padding: 1em 1.05em 0.95em;
   border-radius: inherit;
   background:
@@ -63,10 +62,19 @@
   transition: transform 0.09s ease-out, box-shadow 0.09s ease-out;
 }
 
+/* Holds the big shape just inside the pad's edge. Safari ignores rounded
+   overflow while its contents animate, so clip-path does the cutting. */
+.chunk-frame {
+  position: absolute;
+  inset: 0.16em;
+  border-radius: 1.19em;
+  clip-path: inset(0 round 1.19em);
+}
+
 .chunk-shape {
   position: absolute;
   top: -1.75em;
-  right: -1.65em;
+  right: -1.9em;
   width: 8em;
   fill: none;
   stroke: var(--glow);
