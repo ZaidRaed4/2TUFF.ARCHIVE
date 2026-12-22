@@ -103,13 +103,6 @@ a {
   outline: none;
 }
 
-.landing-link:not(.landing-link-small):hover::before,
-.landing-link:not(.landing-link-small):focus-visible::before {
-  content: '\25B6\00a0\00a0';
-  font-size: 0.4em;
-  vertical-align: middle;
-}
-
 .empty {
   flex: 1;
   display: flex;
