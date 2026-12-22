@@ -46,7 +46,7 @@ export default function About() {
                   <i />
                   <span className={value === 'soon' ? 'is-soon' : ''}>
                     {link ? (
-                      <a href={link} target="_blank" rel="noopener noreferrer">
+                      <a href={link} target={link.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer">
                         {value}
                       </a>
                     ) : (

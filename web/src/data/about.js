@@ -4,9 +4,8 @@ export const ABOUT = {
   description: "games, consoles, handhelds and cards type shi.",
   contacts: [
     { label: 'Instagram', value: `@${SHOP.instagram}`, link: `https://www.instagram.com/${SHOP.instagram}/` },
-    { label: 'TikTok', value: '@2tuff' },
     { label: 'YouTube', value: 'soon' },
-    { label: 'Email', value: 'soon' },
+    { label: 'Email', value: '2tuffstudio@gmail.com', link: 'mailto:2tuffstudio@gmail.com' },
   ],
   story: [
     'Random words to fill up space n shi gotta think of later cuz i cant focus on one thing at a time type shi anyways word word word six seven six seven.',
