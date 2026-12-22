@@ -23,7 +23,7 @@ export const ITEMS = [
     region: 'NTSC-U/C',
     serial: 'UCUS-98618',
     includes: 'Case, UMD, manual',
-    condition: 'Clean',
+    condition: 'Like new',
     model: 'psp-umd-case',
     cover: '/items/psp-daxter/cover.jpg',
     scans: {
@@ -53,7 +53,7 @@ export const ITEMS = [
     region: 'NTSC-J',
     serial: 'ULJM-05885',
     includes: 'Case, UMD, manual, map',
-    condition: 'Clean',
+    condition: 'Excellent',
     model: 'psp-umd-case',
     cover: '/items/psp-gta-lcs/cover.jpg',
     scans: {
@@ -90,6 +90,7 @@ export const ITEMS = [
     serial: 'ULJM-05800',
     includes: 'Case, UMD, manual, leaflet',
     condition: 'Clean',
+    conditionNote: "Case doesn't close",
     model: 'psp-umd-case',
     cover: '/items/psp-monster-hunter-3rd/cover.jpg',
     scans: {
@@ -124,7 +125,7 @@ export const ITEMS = [
     region: 'PAL',
     serial: 'ULES-01023',
     includes: 'Case, UMD, manual',
-    condition: 'Clean',
+    condition: 'Excellent',
     model: 'psp-umd-case',
     cover: '/items/psp-beaterator/cover.jpg',
     scans: {
@@ -154,7 +155,7 @@ export const ITEMS = [
     serial: 'ULUS-10114GH',
     greatestHits: true,
     includes: 'Case, UMD, manual',
-    condition: 'Clean',
+    condition: 'Very good',
     model: 'psp-umd-case',
     cover: '/items/psp-nfs-carbon/cover.jpg',
     scans: {
@@ -183,7 +184,7 @@ export const ITEMS = [
     region: 'PAL',
     serial: 'UCES-00001',
     includes: 'Case, UMD, manual, soundtrack leaflet, PSP leaflet',
-    condition: 'Clean',
+    condition: 'Very good',
     model: 'psp-umd-case',
     cover: '/items/psp-wipeout-pure/cover.jpg',
     scans: {
@@ -218,7 +219,8 @@ export const ITEMS = [
     region: 'PAL',
     serial: 'ULES-00440',
     includes: 'Case, UMD, manual',
-    condition: 'Clean',
+    condition: 'Very good',
+    conditionNote: 'Manual missing 2 pages',
     model: 'psp-umd-case',
     cover: '/items/psp-fifa-07/cover.jpg',
     scans: {
@@ -247,7 +249,7 @@ export const ITEMS = [
     region: 'NTSC-J',
     serial: 'SLPS-25832',
     includes: 'Case, disc, manual, leaflet, postcard',
-    condition: 'Clean',
+    condition: 'Excellent',
     model: 'ps2-dvd-case',
     cover: '/items/ps2-sd-gundam-g-spirits/cover.jpg',
     scans: {
@@ -288,7 +290,7 @@ export const ITEMS = [
     region: 'PAL',
     serial: 'SLES-53702',
     includes: 'Case, disc, manual',
-    condition: 'Clean',
+    condition: 'Like new',
     model: 'ps2-dvd-case',
     cover: '/items/ps2-resident-evil-4/cover.jpg',
     scans: {
@@ -377,7 +379,8 @@ export const ITEMS = [
     region: 'PAL',
     serial: 'SLES-54135',
     includes: 'Case, disc, manual',
-    condition: 'Clean',
+    condition: 'Good',
+    conditionNote: 'Worn upper right of the cover',
     model: 'ps2-dvd-case',
     cover: '/items/ps2-gta-lcs/cover.jpg',
     scans: {
@@ -406,7 +409,7 @@ export const ITEMS = [
     region: 'NTSC-J',
     serial: 'SLPM-65382',
     includes: 'Case, disc, manual, map',
-    condition: 'Clean',
+    condition: 'Excellent',
     model: 'ps2-dvd-case',
     cover: '/items/ps2-gta-3/cover.jpg',
     scans: {
@@ -442,7 +445,7 @@ export const ITEMS = [
     region: 'PAL',
     serial: 'BCES-00819',
     includes: 'Case, disc',
-    condition: 'Clean',
+    condition: 'Fair',
     model: 'ps3-bluray-case',
     cover: '/items/ps3-sorcery/cover.jpg',
     scans: {
@@ -466,7 +469,7 @@ export const ITEMS = [
     region: 'PAL',
     serial: 'BCES-01670',
     includes: 'Case, disc, manual',
-    condition: 'Clean',
+    condition: 'Worn',
     model: 'ps3-bluray-case',
     cover: '/items/ps3-uncharted-3-goty/cover.jpg',
     scans: {
@@ -495,7 +498,7 @@ export const ITEMS = [
     region: 'Japanese',
     serial: 'M6 085/076',
     includes: 'Card, sleeve',
-    condition: 'Near mint',
+    condition: 'Excellent',
     model: 'pokemon-card',
     cover: '/items/pkmn-inkay-m6-085/cover.webp',
     scans: {

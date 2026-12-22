@@ -21,6 +21,7 @@ function itemPage(html, item) {
     [item.platform, item.region].filter(Boolean).join(', '),
     item.includes,
     `Condition: ${item.condition}`,
+    item.conditionNote,
   ].filter(Boolean)
   const description = `${about.join('. ')}.`
 

@@ -94,6 +94,12 @@ export default function Item() {
             {[item.platform, item.region, item.includes].filter(Boolean).join(' • ').toUpperCase()}
             <br />
             CONDITION: {item.condition.toUpperCase()}
+            {item.conditionNote && (
+              <>
+                <br />
+                NOTE: {item.conditionNote.toUpperCase()}
+              </>
+            )}
             {item.serial && (
               <>
                 <br />
