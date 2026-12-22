@@ -136,13 +136,15 @@ export default function Item() {
             YOU GET &darr;
           </button>
         )}
-        <Link to={`/store/${section.slug}`}>&larr; BACK</Link>
-        {hasNeighbors(item) && (
-          <>
-            <Link to={itemPath(prev)}>&lsaquo; PREV</Link>
-            <Link to={itemPath(next)}>NEXT &rsaquo;</Link>
-          </>
-        )}
+        <div className="item-links">
+          <Link to={`/store/${section.slug}`}>&larr; BACK</Link>
+          {hasNeighbors(item) && (
+            <>
+              <Link to={itemPath(prev)}>&lsaquo; PREV</Link>
+              <Link to={itemPath(next)}>NEXT &rsaquo;</Link>
+            </>
+          )}
+        </div>
       </nav>
 
       {item.contents?.length > 0 && <BoxContents key={item.id} item={item} ref={boxRef} />}

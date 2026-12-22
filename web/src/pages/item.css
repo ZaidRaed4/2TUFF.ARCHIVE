@@ -195,6 +195,12 @@
   font-size: 16px;
 }
 
+.item-links {
+  display: flex;
+  align-items: baseline;
+  gap: 18px;
+}
+
 .item-nav a {
   text-decoration: none;
 }
@@ -651,19 +657,29 @@
     margin-left: 0;
   }
 
+  /* The nav's own box goes away here, so its links can sit below "you get". */
   .item-nav {
-    justify-content: space-between;
-    flex-wrap: wrap;
-    padding: 16px 18px 64px;
+    display: contents;
   }
 
   .item-jump {
-    flex-basis: 100%;
+    padding: 16px 18px 40px;
     text-align: left;
   }
 
+  .item-links {
+    order: 2;
+    justify-content: space-between;
+    padding: 0 18px 64px;
+  }
+
   .box {
-    padding: 10px 16px 110px;
+    order: 1;
+    padding: 10px 16px 32px;
+  }
+
+  .related {
+    order: 3;
   }
 
   .box-title {
@@ -684,8 +700,10 @@
   }
 }
 
-.box:has(+ .related) {
-  padding-bottom: 40px;
+@media (min-width: 801px) {
+  .box:has(+ .related) {
+    padding-bottom: 40px;
+  }
 }
 
 .related {
