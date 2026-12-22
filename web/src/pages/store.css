@@ -39,6 +39,15 @@
   color: var(--ink);
 }
 
+.store-tab-sell {
+  border-color: #fff;
+  color: #fff;
+}
+
+.store-tab-sell:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
 .store-find {
   margin-left: auto;
   display: flex;
@@ -591,6 +600,17 @@
 @keyframes ticker {
   to {
     transform: translateX(-100%);
+  }
+}
+
+@media (max-width: 1200px) {
+  .store-tabs {
+    gap: 6px;
+  }
+
+  .store-tab {
+    font-size: 12px;
+    padding: 6px 7px;
   }
 }
 

@@ -175,6 +175,7 @@
 }
 
 .boxsheet-field input,
+.boxsheet-field textarea,
 .boxsheet-field select {
   width: 100%;
   padding: 9px 11px;
@@ -188,6 +189,7 @@
 }
 
 .boxsheet-field input:focus,
+.boxsheet-field textarea:focus,
 .boxsheet-field select:focus {
   outline: 3px solid var(--yellow);
   outline-offset: 0;

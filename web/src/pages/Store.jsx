@@ -3,9 +3,9 @@ import { Link, Navigate, NavLink, useNavigate, useParams, useSearchParams } from
 import ItemTile from '../components/ItemTile.jsx'
 import Ticker from '../components/Ticker.jsx'
 import BoxButton from '../box/BoxButton.jsx'
-import { FEATURED, SECTIONS, findSection, neighborSection, platformSlug, sectionPath } from '../data/sections.js'
+import { FEATURED, NEW_IN, SECTIONS, findSection, neighborSection, platformSlug, sectionPath } from '../data/sections.js'
 import Price from '../components/Price.jsx'
-import { featuredItems, itemPath, itemsInSection, searchItems } from '../data/items.js'
+import { featuredItems, itemPath, itemsInSection, newItems, searchItems } from '../data/items.js'
 import './store.css'
 
 function Grid({ items, spotlight = false }) {
@@ -31,6 +31,12 @@ function FeaturedShelf() {
   const items = featuredItems()
   if (!items.length) return <Empty text="Featured picks are coming soon." />
   return <Grid items={items} spotlight={items[0].labels.includes('featured')} />
+}
+
+function NewShelf() {
+  const items = newItems()
+  if (!items.length) return <Empty text="New stock is coming soon." />
+  return <Grid items={items} />
 }
 
 function SectionShelf({ section, platform }) {
@@ -167,6 +173,9 @@ export default function Store() {
               {s.number} {s.name.toUpperCase()}
             </NavLink>
           ))}
+          <Link to="/sell" className="store-tab store-tab-sell">
+            SELL / TRADE
+          </Link>
         </nav>
         <div className="store-find">
           <label className="store-search">
@@ -196,6 +205,8 @@ export default function Store() {
         <PriceGuide query={query} order={order} />
       ) : section === FEATURED ? (
         <FeaturedShelf />
+      ) : section === NEW_IN ? (
+        <NewShelf />
       ) : (
         <SectionShelf section={section} platform={params.get('platform')} />
       )}

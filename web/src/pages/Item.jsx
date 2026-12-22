@@ -7,6 +7,7 @@ import Price from '../components/Price.jsx'
 import ItemViewer from '../viewer/ItemViewer.jsx'
 import BoxButton from '../box/BoxButton.jsx'
 import { useBox } from '../box/BoxContext.jsx'
+import { askMessage, whatsappLink } from '../box/order.js'
 import { TEMPLATES } from '../viewer/templates.js'
 import { findSection, sectionPath } from '../data/sections.js'
 import { findItem, hasNeighbors, itemLabel, itemPath, neighborItem } from '../data/items.js'
@@ -117,6 +118,9 @@ export default function Item() {
               {inBox && <p className="item-fine glow-white">Keep shopping, or open your box to send the order.</p>}
             </>
           )}
+          <a className="item-ask glow-white" href={whatsappLink(askMessage(item))} target="_blank" rel="noopener noreferrer">
+            ASK ABOUT THIS ITEM
+          </a>
         </div>
       </div>
 

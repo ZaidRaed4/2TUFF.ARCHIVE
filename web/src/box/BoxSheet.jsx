@@ -1,37 +1,19 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
+import Choice from '../components/Choice.jsx'
 import Price from '../components/Price.jsx'
 import { itemPath } from '../data/items.js'
 import { SHOP } from '../data/shop.js'
 import { useBox } from './BoxContext.jsx'
-import { deliveryCost, instagramLink, itemsTotal, orderMessage, whatsappLink } from './order.js'
+import { deliveryCost, itemsTotal, orderMessage } from './order.js'
+import { SendButtons, SentNotice } from './SendMessage.jsx'
+import { useSendMessage } from './useSendMessage.js'
 import './box.css'
-
-function Choice({ name, value, options, onPick }) {
-  return (
-    <div className="boxsheet-choice" role="radiogroup">
-      {options.map(([key, title, note]) => (
-        <button
-          key={key}
-          type="button"
-          role="radio"
-          aria-checked={value === key}
-          className={value === key ? 'is-on' : ''}
-          onClick={() => onPick(name, key)}
-        >
-          {title}
-          <small>{note}</small>
-        </button>
-      ))}
-    </div>
-  )
-}
 
 export default function BoxSheet() {
   const box = useBox()
   const { items, form } = box
-  const [sent, setSent] = useState(null)
-  const [copied, setCopied] = useState(false)
+  const sender = useSendMessage(orderMessage(items, form))
   const close = () => box.setOpen(false)
 
   useEffect(() => {
@@ -50,24 +32,7 @@ export default function BoxSheet() {
 
   const send = (event) => {
     event.preventDefault()
-    if (!ready) return
-    window.open(whatsappLink(orderMessage(items, form)), '_blank', 'noopener')
-    setSent('whatsapp')
-  }
-
-  const copyOrder = async () => {
-    try {
-      await navigator.clipboard.writeText(orderMessage(items, form))
-      setCopied(true)
-    } catch {
-      setCopied(false)
-    }
-  }
-
-  const sendInstagram = () => {
-    if (!ready) return
-    copyOrder()
-    setSent('instagram')
+    if (ready) sender.sendWhatsapp()
   }
 
   return (
@@ -80,41 +45,9 @@ export default function BoxSheet() {
           </button>
         </div>
 
-        {sent ? (
+        {sender.sent ? (
           <div className="boxsheet-body">
-            {sent === 'whatsapp' ? (
-              <>
-                <p className="boxsheet-big">ORDER READY IN WHATSAPP</p>
-                <p className="boxsheet-text">
-                  Hit send in WhatsApp and we will reply to confirm. Once confirmed your items go ON HOLD for you.
-                </p>
-              </>
-            ) : (
-              <>
-                <p className="boxsheet-big">{copied ? 'ORDER COPIED' : 'COPY YOUR ORDER'}</p>
-                <p className="boxsheet-text">
-                  {copied ? 'Open' : 'Copy the order below, then open'} our Instagram chat, paste it and hit send. We will
-                  reply to confirm. Once confirmed your items go ON HOLD for you.
-                </p>
-                <textarea
-                  className="boxsheet-order"
-                  value={orderMessage(items, form)}
-                  readOnly
-                  rows={7}
-                  aria-label="Your order message"
-                  onFocus={(event) => event.target.select()}
-                />
-                <a className="boxsheet-send is-instagram" href={instagramLink()} target="_blank" rel="noopener noreferrer">
-                  OPEN INSTAGRAM CHAT
-                </a>
-              </>
-            )}
-            <div className="boxsheet-row">
-              {sent === 'instagram' && (
-                <button type="button" className="boxsheet-ghost" onClick={copyOrder}>
-                  {copied ? 'COPY AGAIN' : 'COPY ORDER'}
-                </button>
-              )}
+            <SentNotice sender={sender} noun="order" after="We will reply to confirm. Once confirmed your items go ON HOLD for you.">
               <button
                 type="button"
                 className="boxsheet-ghost"
@@ -125,10 +58,10 @@ export default function BoxSheet() {
               >
                 EMPTY MY BOX
               </button>
-              <button type="button" className="boxsheet-ghost" onClick={() => setSent(null)}>
+              <button type="button" className="boxsheet-ghost" onClick={sender.reset}>
                 BACK TO BOX
               </button>
-            </div>
+            </SentNotice>
           </div>
         ) : items.length === 0 ? (
           <div className="boxsheet-body">
@@ -218,14 +151,7 @@ export default function BoxSheet() {
               </div>
             </div>
 
-            <div className="boxsheet-sends">
-              <button type="submit" className="boxsheet-send" disabled={!ready}>
-                SEND ON WHATSAPP
-              </button>
-              <button type="button" className="boxsheet-send is-instagram" disabled={!ready} onClick={sendInstagram}>
-                SEND ON INSTAGRAM
-              </button>
-            </div>
+            <SendButtons sender={sender} ready={ready} />
             <p className="boxsheet-fine">
               {ready ? 'Nothing is charged here. We reply to confirm your order.' : 'Add your name and phone to send.'}
             </p>

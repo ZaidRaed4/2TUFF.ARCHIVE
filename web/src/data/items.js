@@ -13,6 +13,7 @@ export const ITEMS = [
   {
     id: 'psp-daxter',
     section: 'games',
+    addedOn: '2026-11-27',
     labels: ['featured'],
     title: 'Daxter',
     note: 'PSP • complete',
@@ -42,6 +43,7 @@ export const ITEMS = [
   {
     id: 'psp-gta-lcs',
     section: 'games',
+    addedOn: '2026-11-27',
     labels: ['classic'],
     title: 'GTA: Liberty City Stories',
     note: 'PSP • complete',
@@ -78,6 +80,7 @@ export const ITEMS = [
   {
     id: 'psp-monster-hunter-3rd',
     section: 'games',
+    addedOn: '2026-11-27',
     title: 'Monster Hunter Portable 3rd',
     note: 'PSP • complete',
     price: 12,
@@ -111,6 +114,7 @@ export const ITEMS = [
   {
     id: 'psp-beaterator',
     section: 'games',
+    addedOn: '2026-11-27',
     labels: ['admin-pick'],
     title: 'Beaterator',
     note: 'PSP • complete',
@@ -140,6 +144,7 @@ export const ITEMS = [
   {
     id: 'psp-nfs-carbon',
     section: 'games',
+    addedOn: '2026-11-27',
     title: 'NFS Carbon: Own the City',
     note: 'PSP • complete',
     price: 10,
@@ -169,6 +174,7 @@ export const ITEMS = [
   {
     id: 'psp-wipeout-pure',
     section: 'games',
+    addedOn: '2026-11-27',
     title: 'WipEout Pure',
     note: 'PSP • complete',
     price: 7,
@@ -203,6 +209,7 @@ export const ITEMS = [
   {
     id: 'psp-fifa-07',
     section: 'games',
+    addedOn: '2026-11-27',
     title: 'FIFA 07',
     note: 'PSP • complete',
     price: 5,
@@ -231,6 +238,7 @@ export const ITEMS = [
   {
     id: 'ps2-sd-gundam-g-spirits',
     section: 'games',
+    addedOn: '2026-11-28',
     title: 'SD Gundam G Generation Spirits',
     note: 'PS2 • complete',
     price: 8,
@@ -270,6 +278,7 @@ export const ITEMS = [
   {
     id: 'ps2-resident-evil-4',
     section: 'games',
+    addedOn: '2026-11-28',
     labels: ['rare'],
     title: 'Resident Evil 4',
     note: 'PS2 • complete',
@@ -300,6 +309,7 @@ export const ITEMS = [
   {
     id: 'ps2-lego-star-wars-2',
     section: 'games',
+    addedOn: '2026-11-28',
     title: 'LEGO Star Wars II: The Original Trilogy',
     note: 'PS2 • complete',
     price: 7,
@@ -329,6 +339,7 @@ export const ITEMS = [
   {
     id: 'ps2-nba-live-07',
     section: 'games',
+    addedOn: '2026-11-28',
     title: 'NBA Live 07',
     note: 'PS2 • complete',
     price: 5,
@@ -357,6 +368,7 @@ export const ITEMS = [
   {
     id: 'ps2-gta-lcs',
     section: 'games',
+    addedOn: '2026-11-28',
     title: 'GTA: Liberty City Stories',
     note: 'PS2 • complete',
     price: 25,
@@ -385,6 +397,7 @@ export const ITEMS = [
   {
     id: 'ps2-gta-3',
     section: 'games',
+    addedOn: '2026-11-28',
     title: 'GTA III',
     note: 'PS2 • complete',
     price: 40,
@@ -420,6 +433,7 @@ export const ITEMS = [
   {
     id: 'ps3-sorcery',
     section: 'games',
+    addedOn: '2026-11-28',
     title: 'Sorcery',
     note: 'PS3 • case & disc',
     price: 15,
@@ -443,6 +457,7 @@ export const ITEMS = [
   {
     id: 'ps3-uncharted-3-goty',
     section: 'games',
+    addedOn: '2026-11-28',
     title: "Uncharted 3: Drake's Deception GOTY",
     note: 'PS3 • complete',
     price: 15,
@@ -471,6 +486,7 @@ export const ITEMS = [
   {
     id: 'pkmn-inkay-m6-085',
     section: 'cards',
+    addedOn: '2026-11-28',
     title: 'Inkay AR',
     note: 'Pokémon • Japanese',
     price: 5,
@@ -498,6 +514,14 @@ const archived = ITEMS.filter((item) => item.soldOn).sort((a, b) => b.soldOn.loc
 
 export function itemsInSection(slug) {
   return forSale.filter((item) => item.section === slug)
+}
+
+export function newItems(count = 8) {
+  return forSale
+    .map((item, index) => ({ item, index }))
+    .sort((a, b) => (b.item.addedOn ?? '').localeCompare(a.item.addedOn ?? '') || b.index - a.index)
+    .slice(0, count)
+    .map(({ item }) => item)
 }
 
 export function itemsWithLabel(slug) {

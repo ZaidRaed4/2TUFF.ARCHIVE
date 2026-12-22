@@ -6,6 +6,7 @@ import Item from './pages/Item.jsx'
 import Archive from './pages/Archive.jsx'
 import ArchiveView from './pages/ArchiveView.jsx'
 import About from './pages/About.jsx'
+import Sell from './pages/Sell.jsx'
 import { BoxProvider } from './box/BoxContext.jsx'
 
 export default function App() {
@@ -20,6 +21,7 @@ export default function App() {
           <Route path="/archive" element={<Archive />} />
           <Route path="/archive/:itemId" element={<ArchiveView />} />
           <Route path="/about" element={<About />} />
+          <Route path="/sell" element={<Sell />} />
           <Route path="*" element={<Landing />} />
         </Routes>
       </BoxProvider>

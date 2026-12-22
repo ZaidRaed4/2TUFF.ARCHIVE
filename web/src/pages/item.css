@@ -145,6 +145,19 @@
   cursor: not-allowed;
 }
 
+.item-ask {
+  display: block;
+  width: fit-content;
+  margin-top: 18px;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 15px;
+  text-underline-offset: 0.25em;
+}
+
+.item-ask:hover {
+  color: var(--yellow);
+}
+
 .item-box-button {
   margin-left: auto;
 }
