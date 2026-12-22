@@ -1,15 +1,18 @@
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
+import BoxContents from '../components/BoxContents.jsx'
 import ItemArt from '../components/ItemArt.jsx'
 import LazyViewer from '../viewer/LazyViewer.jsx'
 import { TEMPLATES } from '../viewer/templates.js'
 import { findItem, hasNeighbors, itemPath, neighborItem } from '../data/items.js'
 import './store.css'
+import './item.css'
 import './archive-view.css'
 
 export default function ArchiveView() {
   const { itemId } = useParams()
   const navigate = useNavigate()
+  const boxRef = useRef(null)
   const item = findItem(itemId)
 
   useEffect(() => {
@@ -33,21 +36,34 @@ export default function ArchiveView() {
   const template = item.model && TEMPLATES[item.model]
   const prev = neighborItem(item, -1)
   const next = neighborItem(item, 1)
+  const hasSet = item.contents?.length > 0
 
   return (
-    <div className="archive-view">
+    <div className={`archive-view${hasSet ? ' has-set' : ''}`}>
       <div className="archive-view-stage">
         {template ? <LazyViewer key={item.id} item={item} template={template} /> : <ItemArt item={item} />}
       </div>
       <Link to="/archive" className="archive-view-back glow-yellow">
         &larr; ARCHIVE
       </Link>
-      {hasNeighbors(item) && (
-        <nav className="archive-view-nav glow-yellow">
-          <Link to={itemPath(prev)}>&lsaquo; PREV</Link>
-          <Link to={itemPath(next)}>NEXT &rsaquo;</Link>
-        </nav>
-      )}
+      <nav className="archive-view-nav glow-yellow">
+        {hasSet && (
+          <button
+            type="button"
+            className="item-jump glow-yellow"
+            onClick={() => boxRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
+          >
+            CAME WITH &darr;
+          </button>
+        )}
+        {hasNeighbors(item) && (
+          <>
+            <Link to={itemPath(prev)}>&lsaquo; PREV</Link>
+            <Link to={itemPath(next)}>NEXT &rsaquo;</Link>
+          </>
+        )}
+      </nav>
+      {hasSet && <BoxContents key={item.id} item={item} title="CAME WITH" ref={boxRef} />}
     </div>
   )
 }
