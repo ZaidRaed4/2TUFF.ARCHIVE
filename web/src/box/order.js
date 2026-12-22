@@ -5,8 +5,12 @@ export function itemsTotal(items) {
   return items.reduce((sum, item) => sum + item.price, 0)
 }
 
+export function cityFee(city) {
+  return SHOP.cityDeliveryFees[city] ?? SHOP.deliveryFee
+}
+
 export function deliveryCost(form) {
-  return form.get === 'delivery' ? SHOP.deliveryFee : 0
+  return form.get === 'delivery' ? cityFee(form.city) : 0
 }
 
 function jd(amount) {

@@ -5,7 +5,7 @@ import Price from '../components/Price.jsx'
 import { itemPath } from '../data/items.js'
 import { SHOP } from '../data/shop.js'
 import { useBox } from './BoxContext.jsx'
-import { deliveryCost, itemsTotal, orderMessage } from './order.js'
+import { cityFee, deliveryCost, itemsTotal, orderMessage } from './order.js'
 import { SendButtons, SentNotice } from './SendMessage.jsx'
 import { useSendMessage } from './useSendMessage.js'
 import './box.css'
@@ -108,7 +108,7 @@ export default function BoxSheet() {
               value={form.get}
               onPick={set}
               options={[
-                ['delivery', 'DELIVERY', `+${SHOP.deliveryFee} JD, ${SHOP.deliveryTime}`],
+                ['delivery', 'DELIVERY', `+${cityFee(form.city)} JD, ${SHOP.deliveryTime}`],
                 ['pickup', 'PICKUP', 'Free, we set a spot'],
               ]}
             />
