@@ -3,7 +3,7 @@ import { SHOP } from './shop.js'
 export const ABOUT = {
   description: "games, consoles, handhelds and cards type shi.",
   contacts: [
-    { label: 'Instagram', value: `@${SHOP.instagram}` },
+    { label: 'Instagram', value: `@${SHOP.instagram}`, link: `https://www.instagram.com/${SHOP.instagram}/` },
     { label: 'TikTok', value: '@2tuff' },
     { label: 'YouTube', value: 'soon' },
     { label: 'Email', value: 'soon' },

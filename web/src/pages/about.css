@@ -135,6 +135,17 @@
   font-weight: 700;
 }
 
+.about-contacts a {
+  text-decoration: underline;
+  text-decoration-thickness: 0.1em;
+  text-underline-offset: 0.15em;
+}
+
+.about-contacts a:hover,
+.about-contacts a:focus-visible {
+  background: var(--yellow);
+}
+
 .about-contacts .is-soon {
   opacity: 0.45;
 }

@@ -40,11 +40,19 @@ export default function About() {
             <p className="about-desc">{ABOUT.description}</p>
             <p className="about-label">CONTACT</p>
             <ul className="about-contacts">
-              {ABOUT.contacts.map(({ label, value }) => (
+              {ABOUT.contacts.map(({ label, value, link }) => (
                 <li key={label}>
                   <span>{label.toUpperCase()}</span>
                   <i />
-                  <span className={value === 'soon' ? 'is-soon' : ''}>{value}</span>
+                  <span className={value === 'soon' ? 'is-soon' : ''}>
+                    {link ? (
+                      <a href={link} target="_blank" rel="noopener noreferrer">
+                        {value}
+                      </a>
+                    ) : (
+                      value
+                    )}
+                  </span>
                 </li>
               ))}
             </ul>
