@@ -2,8 +2,8 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
-// Link previews need full image addresses. SITE_URL wins, then the one Netlify or Cloudflare Pages sets.
-const site = (process.env.SITE_URL || process.env.URL || process.env.CF_PAGES_URL || '').replace(/\/+$/, '')
+// Link previews need full image addresses. Change this if the site moves to its own domain.
+const site = (process.env.SITE_URL || 'https://2tuff-archive.2tuffstudio.workers.dev').replace(/\/+$/, '')
 
 function escape(text) {
   return text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
