@@ -9,6 +9,7 @@ export const LABELS = [
   { slug: 'new-in', name: 'New In' },
 ]
 
+// Prices, conditions, holds and sold months changed on the private page win over the values here.
 export const ITEMS = [
   {
     id: 'psp-daxter',
@@ -512,8 +513,17 @@ export const ITEMS = [
   },
 ]
 
-const forSale = ITEMS.filter((item) => !item.soldOn)
-const archived = ITEMS.filter((item) => item.soldOn).sort((a, b) => b.soldOn.localeCompare(a.soldOn))
+const written = new Map(ITEMS.map(({ id, price, condition, conditionNote, onHold, soldOn }) => [id, { price, condition, conditionNote, onHold, soldOn }]))
+let forSale
+let archived
+
+export function applyChanges(changes) {
+  ITEMS.forEach((item) => Object.assign(item, written.get(item.id), changes[item.id]))
+  forSale = ITEMS.filter((item) => !item.soldOn)
+  archived = ITEMS.filter((item) => item.soldOn).sort((a, b) => b.soldOn.localeCompare(a.soldOn))
+}
+
+applyChanges({})
 
 export function itemsInSection(slug) {
   return forSale.filter((item) => item.section === slug)

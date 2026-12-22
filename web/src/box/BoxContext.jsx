@@ -1,6 +1,7 @@
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react'
 import { findItem } from '../data/items.js'
 import { SHOP } from '../data/shop.js'
+import { refreshStock, useStockVersion } from '../data/stock.js'
 import BoxSheet from './BoxSheet.jsx'
 
 const KEY = '2tuff-box'
@@ -22,6 +23,7 @@ function loadIds() {
 export function BoxProvider({ children }) {
   const [ids, setIds] = useState(loadIds)
   const [open, setOpen] = useState(false)
+  const stock = useStockVersion()
   const [form, setForm] = useState({ name: '', phone: '', get: 'delivery', city: SHOP.cities[0], pay: 'cash' })
 
   useEffect(() => {
@@ -35,6 +37,11 @@ export function BoxProvider({ children }) {
     window.addEventListener('storage', onStorage)
     return () => window.removeEventListener('storage', onStorage)
   }, [])
+
+  // Someone may have bought it since the page loaded.
+  useEffect(() => {
+    if (open) refreshStock()
+  }, [open])
 
   const add = useCallback((item) => {
     if (canBuy(item)) setIds((list) => (list.includes(item.id) ? list : [...list, item.id]))
@@ -56,7 +63,7 @@ export function BoxProvider({ children }) {
       form,
       setForm,
     }
-  }, [ids, open, form, add, remove, empty])
+  }, [ids, open, form, stock, add, remove, empty])
 
   return (
     <BoxContext.Provider value={value}>

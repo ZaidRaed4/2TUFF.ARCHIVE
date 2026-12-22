@@ -8,8 +8,11 @@ import ArchiveView from './pages/ArchiveView.jsx'
 import About from './pages/About.jsx'
 import Sell from './pages/Sell.jsx'
 import { BoxProvider } from './box/BoxContext.jsx'
+import { useStockVersion } from './data/stock.js'
 
 export default function App() {
+  useStockVersion()
+
   return (
     <CrtScreen>
       <BoxProvider>

@@ -1,9 +1,22 @@
 {
   "name": "2tuff-archive",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "assets": {
     "directory": "./dist",
+    "binding": "ASSETS",
     // Any address without its own file loads index.html, so links to store pages work.
-    "not_found_handling": "single-page-application"
+    "not_found_handling": "single-page-application",
+    // Everything else is served straight from the files, so the store stays up even if the Worker doesn't.
+    "run_worker_first": ["/api/*", "/admin", "/admin/*"]
+  },
+  "durable_objects": {
+    "bindings": [{ "name": "STOCK", "class_name": "Stock" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Stock"] }],
+  // From Cloudflare Access. They only say which login to trust, so they are not secret. Empty means nobody gets in.
+  "vars": {
+    "ACCESS_TEAM": "https://2tuff.cloudflareaccess.com",
+    "ACCESS_AUD": "aeedb71ee23958f0f8f5009f598589b3d51b1aff9e8196a2cc4ee520e9f2e79e"
   }
 }

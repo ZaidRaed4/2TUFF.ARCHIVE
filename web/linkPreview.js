@@ -3,7 +3,17 @@ import { dirname, resolve } from 'node:path'
 import { pathToFileURL } from 'node:url'
 
 // Link previews need full image addresses. Change this if the site moves to its own domain.
-const site = (process.env.SITE_URL || 'https://2tuff-archive.2tuffstudio.workers.dev').replace(/\/+$/, '')
+export const site = (process.env.SITE_URL || 'https://2tuff-archive.2tuffstudio.workers.dev').replace(/\/+$/, '')
+
+async function liveChanges() {
+  try {
+    const response = await fetch(`${site}/api/stock`, { signal: AbortSignal.timeout(5000) })
+    return await response.json()
+  } catch {
+    console.warn('link preview: could not reach the live store, using items.js as it is')
+    return {}
+  }
+}
 
 function escape(text) {
   return text.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
@@ -51,7 +61,8 @@ export default function linkPreview() {
     },
     writeBundle: async () => {
       const outDir = resolve(config.root, config.build.outDir)
-      const { ITEMS, itemPath } = await import(pathToFileURL(resolve(config.root, 'src/data/items.js')).href)
+      const { ITEMS, applyChanges, itemPath } = await import(pathToFileURL(resolve(config.root, 'src/data/items.js')).href)
+      applyChanges(await liveChanges())
       const html = await readFile(resolve(outDir, 'index.html'), 'utf8')
       await Promise.all(
         ITEMS.map(async (item) => {
