@@ -136,6 +136,23 @@ a {
   min-height: 0;
 }
 
+.viewer-lazy {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+}
+
+.viewer-wait {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
 .viewer canvas {
   touch-action: none;
 }

@@ -47,7 +47,14 @@ function PlaceholderCase({ template }) {
   return <CaseModel template={template} textures={placeholders} />
 }
 
-export default function ItemViewer({ template, scans, zoom = 2.27 }) {
+function Ready({ onReady }) {
+  useEffect(() => {
+    onReady?.()
+  }, [])
+  return null
+}
+
+export default function ItemViewer({ template, scans, zoom = 2.27, onReady }) {
   const size = template.heightMm * MM_TO_UNITS
   const distance = size * zoom
 
@@ -58,13 +65,10 @@ export default function ItemViewer({ template, scans, zoom = 2.27 }) {
         <directionalLight position={[4, 2.5, 1]} intensity={1.4} />
         <StudioEnvironment intensity={0.22} />
 
-        {scans ? (
-          <Suspense fallback={null}>
-            <Scanned template={template} scans={scans} />
-          </Suspense>
-        ) : (
-          <PlaceholderCase template={template} />
-        )}
+        <Suspense fallback={null}>
+          {scans ? <Scanned template={template} scans={scans} /> : <PlaceholderCase template={template} />}
+          <Ready onReady={onReady} />
+        </Suspense>
 
         <OrbitControls makeDefault enablePan minDistance={size * 0.7} maxDistance={size * 3.6} />
       </Canvas>

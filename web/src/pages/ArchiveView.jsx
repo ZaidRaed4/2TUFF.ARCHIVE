@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import ItemArt from '../components/ItemArt.jsx'
-import ItemViewer from '../viewer/ItemViewer.jsx'
+import LazyViewer from '../viewer/LazyViewer.jsx'
 import { TEMPLATES } from '../viewer/templates.js'
 import { findItem, hasNeighbors, itemPath, neighborItem } from '../data/items.js'
 import './store.css'
@@ -37,7 +37,7 @@ export default function ArchiveView() {
   return (
     <div className="archive-view">
       <div className="archive-view-stage">
-        {template ? <ItemViewer key={item.id} template={template} scans={item.scans} /> : <ItemArt item={item} />}
+        {template ? <LazyViewer key={item.id} item={item} template={template} /> : <ItemArt item={item} />}
       </div>
       <Link to="/archive" className="archive-view-back glow-yellow">
         &larr; ARCHIVE

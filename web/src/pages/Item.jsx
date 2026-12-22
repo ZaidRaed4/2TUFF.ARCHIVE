@@ -3,14 +3,15 @@ import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
 import BoxContents from '../components/BoxContents.jsx'
 import GreatestHits from '../components/GreatestHits.jsx'
 import ItemArt from '../components/ItemArt.jsx'
+import ItemTile from '../components/ItemTile.jsx'
 import Price from '../components/Price.jsx'
-import ItemViewer from '../viewer/ItemViewer.jsx'
+import LazyViewer from '../viewer/LazyViewer.jsx'
 import BoxButton from '../box/BoxButton.jsx'
 import { useBox } from '../box/BoxContext.jsx'
 import { askMessage, whatsappLink } from '../box/order.js'
 import { TEMPLATES } from '../viewer/templates.js'
 import { findSection, sectionPath } from '../data/sections.js'
-import { findItem, hasNeighbors, itemLabel, itemPath, neighborItem } from '../data/items.js'
+import { findItem, hasNeighbors, itemLabel, itemPath, neighborItem, relatedItems } from '../data/items.js'
 import './store.css'
 import './item.css'
 
@@ -44,6 +45,7 @@ export default function Item() {
   const template = item.model && TEMPLATES[item.model]
   const label = itemLabel(item)
   const inBox = box.has(item.id)
+  const related = relatedItems(item)
 
   return (
     <div className="page item-page">
@@ -69,7 +71,7 @@ export default function Item() {
 
       <div className="item-wrap">
         <div className="item-stage">
-          {template ? <ItemViewer key={item.id} template={template} scans={item.scans} zoom={template.kind === 'card' ? 2.1 : 1.8} /> : <ItemArt item={item} />}
+          {template ? <LazyViewer key={item.id} item={item} template={template} zoom={template.kind === 'card' ? 2.1 : 1.8} /> : <ItemArt item={item} />}
           <div className="item-burst">
             1 OF
             <br />1
@@ -144,6 +146,17 @@ export default function Item() {
       </nav>
 
       {item.contents?.length > 0 && <BoxContents key={item.id} item={item} ref={boxRef} />}
+
+      {related.length > 0 && (
+        <section className="related">
+          <h2 className="related-title glow-yellow">YOU MIGHT ALSO LIKE</h2>
+          <div className="store-grid related-grid">
+            {related.map((other) => (
+              <ItemTile key={other.id} item={other} />
+            ))}
+          </div>
+        </section>
+      )}
     </div>
   )
 }

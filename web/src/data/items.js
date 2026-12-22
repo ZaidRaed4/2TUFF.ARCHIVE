@@ -572,6 +572,16 @@ export function neighborItem(item, step) {
   return list[(index + step + list.length) % list.length]
 }
 
+// Same platform first, then same section, starting from the items listed after this one.
+export function relatedItems(item, count = 4) {
+  const start = forSale.findIndex((entry) => entry.id === item.id) + 1
+  const distance = (other) => (other.platform === item.platform ? 0 : other.section === item.section ? 1 : 2)
+  return [...forSale.slice(start), ...forSale.slice(0, start)]
+    .filter((other) => other.id !== item.id && !other.onHold)
+    .sort((a, b) => distance(a) - distance(b))
+    .slice(0, count)
+}
+
 export function itemPath(item) {
   return item.soldOn ? `/archive/${item.id}` : `/store/${item.section}/${item.id}`
 }
