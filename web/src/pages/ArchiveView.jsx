@@ -41,7 +41,7 @@ export default function ArchiveView() {
   return (
     <div className={`archive-view${hasSet ? ' has-set' : ''}`}>
       <div className="archive-view-stage">
-        {template ? <LazyViewer key={item.id} item={item} template={template} /> : <ItemArt item={item} />}
+        {template ? <LazyViewer key={item.id} item={item} template={template} spin={false} /> : <ItemArt item={item} />}
       </div>
       <Link to="/archive" className="archive-view-back glow-yellow">
         &larr; ARCHIVE
