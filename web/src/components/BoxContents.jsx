@@ -55,6 +55,7 @@ const BoxContents = forwardRef(function BoxContents({ item, title = 'YOU GET' },
           title={item.title}
           pages={reading.pages}
           coverless={reading.coverless}
+          fold={reading.fold}
           onClose={() => setReading(null)}
         />
       )}

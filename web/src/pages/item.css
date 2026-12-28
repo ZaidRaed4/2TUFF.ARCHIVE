@@ -43,6 +43,10 @@
   height: 86%;
 }
 
+.item-stage .art-photo-gamecard {
+  max-height: 78%;
+}
+
 .item-stage .art-device {
   width: 80%;
   height: 56%;
@@ -322,6 +326,43 @@
   height: min(26vh, 262px);
 }
 
+.box-table .box-piece.is-square {
+  align-self: center;
+}
+
+.box-table.is-crowded .box-piece.is-square img {
+  height: min(25vh, 250px);
+}
+
+.box-table .box-piece.is-gamecard {
+  align-self: center;
+}
+
+.box-table .box-piece.is-gamecard img {
+  height: min(16vh, 155px);
+}
+
+.box-table .box-piece.is-small {
+  align-self: center;
+}
+
+.box-table .box-piece.is-small img {
+  height: min(30vh, 300px);
+}
+
+.box-table.is-crowded .box-piece.is-small img {
+  height: min(24vh, 235px);
+}
+
+.box-table .box-piece.is-wide {
+  align-self: center;
+}
+
+.box-table .box-piece.is-wide img {
+  width: min(40vh, 400px, 78vw);
+  height: auto;
+}
+
 .box-label {
   margin-top: 16px;
   padding: 4px 10px 2px;
@@ -333,7 +374,7 @@
 }
 
 .manual {
-  --page-h: min(72vh, 680px);
+  --page-h: min(72vh, 680px, calc(46vw / var(--page-ratio)));
   --page-w: calc(var(--page-h) * var(--page-ratio));
   position: fixed;
   inset: 0;
@@ -508,6 +549,53 @@
 }
 
 
+.manual.is-top-fold {
+  --page-h: min(40vh, 460px, calc(94vw / var(--page-ratio)));
+}
+
+.is-top-fold .manual-book {
+  flex-direction: column;
+}
+
+.is-top-fold .manual-slot.is-left .manual-page:not(.is-empty) {
+  box-shadow: inset 0 -18px 22px -14px rgba(0, 0, 0, 0.35), 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.is-top-fold .manual-slot.is-right .manual-page:not(.is-empty) {
+  box-shadow: inset 0 18px 22px -14px rgba(0, 0, 0, 0.35), 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+
+.is-top-fold .manual-leaf.is-forward {
+  top: 50%;
+  left: 0;
+  transform-origin: center top;
+}
+
+.is-top-fold .manual-leaf.is-backward {
+  transform-origin: center bottom;
+}
+
+.is-top-fold .manual-face.is-back {
+  transform: rotateX(180deg);
+}
+
+.is-top-fold .manual-hit {
+  left: 0;
+  right: 0;
+  width: 100%;
+  height: 50%;
+}
+
+.is-top-fold .manual-hit.is-left {
+  bottom: auto;
+  cursor: n-resize;
+}
+
+.is-top-fold .manual-hit.is-right {
+  top: auto;
+  cursor: s-resize;
+}
+
 @media (max-width: 800px) {
   .manual {
     --page-h: min(68vh, calc((100vw - 40px) / var(--page-ratio)));
@@ -568,9 +656,25 @@
   aspect-ratio: 1;
 }
 
+.box-flip.is-square {
+  height: min(78vh, 720px, 92vw);
+  aspect-ratio: 1;
+}
+
+.box-flip.is-gamecard {
+  height: min(62vh, 560px);
+  aspect-ratio: 0.73;
+}
+
 .box-flip.is-postcard {
   height: min(70vh, 135vw);
   aspect-ratio: 0.68;
+}
+
+.box-flip.is-wide {
+  width: min(92vw, 150vh, 1200px);
+  height: auto;
+  aspect-ratio: 2;
 }
 
 .box-flip.is-poster {

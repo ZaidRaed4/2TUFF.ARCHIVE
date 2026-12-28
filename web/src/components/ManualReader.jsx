@@ -30,12 +30,13 @@ function Page({ src, title, number }) {
   )
 }
 
-export default function ManualReader({ title, pages, coverless = false, onClose }) {
-  const narrow = useNarrow()
+export default function ManualReader({ title, pages, coverless = false, fold = 'side', onClose }) {
+  const topFold = fold === 'top'
+  const narrow = useNarrow() && !topFold
   const spreads = useMemo(() => spreadsFor(pages.length, narrow, coverless), [pages.length, narrow, coverless])
   const [at, setAt] = useState(0)
   const [turning, setTurning] = useState(null)
-  const [ratio, setRatio] = useState(0.5)
+  const [ratio, setRatio] = useState(topFold ? 2 : 0.5)
   const index = Math.min(at, spreads.length - 1)
   const src = (i) => (i == null ? null : pages[i])
 
@@ -71,8 +72,8 @@ export default function ManualReader({ title, pages, coverless = false, onClose 
   useEffect(() => {
     const onKey = (event) => {
       if (event.key === 'Escape') onClose()
-      else if (event.key === 'ArrowRight') turn(1)
-      else if (event.key === 'ArrowLeft') turn(-1)
+      else if (event.key === 'ArrowRight' || (topFold && event.key === 'ArrowDown')) turn(1)
+      else if (event.key === 'ArrowLeft' || (topFold && event.key === 'ArrowUp')) turn(-1)
       else return
       event.preventDefault()
       event.stopPropagation()
@@ -96,8 +97,12 @@ export default function ManualReader({ title, pages, coverless = false, onClose 
     }
   }
 
+  const swing = topFold
+    ? `rotateX(${leaf?.side === 'forward' ? 180 : -180}deg)`
+    : `rotateY(${leaf?.side === 'forward' ? -180 : 180}deg)`
+
   return (
-    <div className="manual" style={{ '--page-ratio': ratio }} role="dialog" aria-label={`${title} manual`}>
+    <div className={`manual${topFold ? ' is-top-fold' : ''}`} style={{ '--page-ratio': ratio }} role="dialog" aria-label={`${title} manual`}>
       <button type="button" className="manual-close glow-yellow" onClick={onClose}>
         &times; CLOSE
       </button>
@@ -114,7 +119,7 @@ export default function ManualReader({ title, pages, coverless = false, onClose 
         {leaf && (
           <div
             className={`manual-leaf is-${leaf.side}`}
-            style={{ transform: turning.swung ? `rotateY(${leaf.side === 'forward' ? -180 : 180}deg)` : 'none' }}
+            style={{ transform: turning.swung ? swing : 'none' }}
           >
             <div className="manual-face">
               <Page src={src(leaf.front)} title={title} number={leaf.front + 1} />
