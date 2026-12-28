@@ -8,10 +8,9 @@ export default function ItemTile({ item, spotlight = false }) {
   const label = !item.soldOn && !item.onHold && itemLabel(item)
 
   return (
-    <Link to={itemPath(item)} className={`tile${item.soldOn ? ' is-sold' : ''}${item.onHold ? ' is-hold' : ''}${spotlight ? ' tile-spotlight' : ''}`}>
+    <Link to={itemPath(item)} className={`tile${item.onHold ? ' is-hold' : ''}${spotlight ? ' tile-spotlight' : ''}`}>
       <div className="tile-art">
         <ItemArt item={item} />
-        {item.soldOn && <span className="tile-stamp">SOLD</span>}
       </div>
       <div className="tile-info">
         {item.onHold && <span className="tile-sticker is-hold">ON HOLD</span>}
