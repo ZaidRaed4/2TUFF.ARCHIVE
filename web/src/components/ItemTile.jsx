@@ -2,7 +2,7 @@ import { Link } from 'react-router-dom'
 import ItemArt from './ItemArt.jsx'
 import GreatestHits from './GreatestHits.jsx'
 import Price from './Price.jsx'
-import { itemPath, itemLabel, soldLabel } from '../data/items.js'
+import { itemPath, itemLabel } from '../data/items.js'
 
 export default function ItemTile({ item, spotlight = false }) {
   const label = !item.soldOn && !item.onHold && itemLabel(item)
@@ -18,8 +18,12 @@ export default function ItemTile({ item, spotlight = false }) {
         {item.greatestHits && <GreatestHits />}
         <h3 className="tile-name glow-white">{item.title}</h3>
         <p className="tile-note glow-white">{item.note}</p>
-        <p className="tile-only glow-yellow">{item.soldOn ? `AIRED ${soldLabel(item)}${item.price ? ' • SOLD FOR' : ''}` : item.onHold ? 'ON HOLD' : 'ONLY'}</p>
-        {item.price && <Price amount={item.price} className="tile-price glow-yellow" />}
+        {!item.soldOn && (
+          <>
+            <p className="tile-only glow-yellow">{item.onHold ? 'ON HOLD' : 'ONLY'}</p>
+            <Price amount={item.price} className="tile-price glow-yellow" />
+          </>
+        )}
       </div>
     </Link>
   )

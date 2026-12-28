@@ -23,7 +23,7 @@ export default function Archive() {
         </section>
       ) : (
         <div className="empty">
-          <p className="empty-title glow-yellow">NOTHING HAS AIRED YET</p>
+          <p className="empty-title glow-yellow">NOTHING HERE YET</p>
           <p className="empty-sub glow-white">Sold items will show up here.</p>
         </div>
       )}
