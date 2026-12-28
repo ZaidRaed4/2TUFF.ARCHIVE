@@ -71,7 +71,7 @@ export default function Item() {
 
       <div className="item-wrap">
         <div className="item-stage">
-          {template ? <LazyViewer key={item.id} item={item} template={template} zoom={template.kind === 'card' ? 2.1 : 1.8} /> : <ItemArt item={item} />}
+          {template ? <LazyViewer key={item.id} item={item} template={template} zoom={{ card: 2.1, keepcase: 1.95, jewelcase: 2.1 }[template.kind] ?? 1.8} /> : <ItemArt item={item} />}
           <div className="item-burst">
             1 OF
             <br />1

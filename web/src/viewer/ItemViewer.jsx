@@ -5,6 +5,8 @@ import * as THREE from 'three'
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js'
 import CaseModel, { MM_TO_UNITS } from './CaseModel.jsx'
 import CardModel from './CardModel.jsx'
+import JewelCaseModel from './JewelCaseModel.jsx'
+import KeepCaseModel from './KeepCaseModel.jsx'
 import { makePlaceholderTextures } from './placeholderTextures.js'
 
 function StudioEnvironment({ intensity = 0.4 }) {
@@ -29,6 +31,8 @@ function StudioEnvironment({ intensity = 0.4 }) {
   return null
 }
 
+const MODELS = { case: CaseModel, card: CardModel, keepcase: KeepCaseModel, jewelcase: JewelCaseModel }
+
 function Scanned({ template, scans }) {
   const textures = useTexture(scans)
   Object.values(textures).forEach((texture) => {
@@ -37,7 +41,7 @@ function Scanned({ template, scans }) {
       texture.needsUpdate = true
     }
   })
-  const Model = template.kind === 'card' ? CardModel : CaseModel
+  const Model = MODELS[template.kind]
   return <Model template={template} textures={textures} />
 }
 
@@ -124,7 +128,8 @@ function Turntable({ enabled, distance, homing, children }) {
 function PlaceholderCase({ template }) {
   const placeholders = useMemo(() => makePlaceholderTextures(template), [template])
   useEffect(() => () => Object.values(placeholders).forEach((t) => t.dispose()), [placeholders])
-  return <CaseModel template={template} textures={placeholders} />
+  const Model = MODELS[template.kind]
+  return <Model template={template} textures={placeholders} />
 }
 
 function Ready({ onReady }) {
@@ -134,9 +139,39 @@ function Ready({ onReady }) {
   return null
 }
 
+const FOV = 35
+const SIDE_ROOM = 1.12
+
+function Scene({ template, scans, size, zoom, spin, homing, onReady }) {
+  const camera = useThree((state) => state.camera)
+  const aspect = useThree((state) => state.size.width / state.size.height)
+  const fitWidth = (template.widthMm * MM_TO_UNITS * SIDE_ROOM) / (2 * Math.tan(THREE.MathUtils.degToRad(FOV / 2)) * aspect)
+  const distance = Math.max(size * zoom, fitWidth)
+
+  useEffect(() => {
+    camera.position.set(0, 0, distance)
+  }, [camera, distance])
+
+  return (
+    <>
+      <hemisphereLight args={['#ffffff', '#3a3a48', 1.25]} />
+      <directionalLight position={[4, 2.5, 1]} intensity={1.4} />
+      <StudioEnvironment intensity={0.22} />
+
+      <Suspense fallback={null}>
+        <Turntable enabled={spin} distance={distance} homing={homing}>
+          {scans ? <Scanned template={template} scans={scans} /> : <PlaceholderCase template={template} />}
+        </Turntable>
+        <Ready onReady={onReady} />
+      </Suspense>
+
+      <OrbitControls makeDefault enablePan minDistance={size * 0.7} maxDistance={Math.max(size * 3.6, distance)} />
+    </>
+  )
+}
+
 export default function ItemViewer({ template, scans, zoom = 2.27, spin = true, onReady }) {
-  const size = template.heightMm * MM_TO_UNITS
-  const distance = size * zoom
+  const size = (template.viewMm ?? template.heightMm) * MM_TO_UNITS
   const homing = useRef(false)
 
   return (
@@ -146,19 +181,8 @@ export default function ItemViewer({ template, scans, zoom = 2.27, spin = true, 
         homing.current = true
       }}
     >
-      <Canvas dpr={[1, 2]} camera={{ position: [0, 0, distance], fov: 35, near: 0.01, far: 50 }}>
-        <hemisphereLight args={['#ffffff', '#3a3a48', 1.25]} />
-        <directionalLight position={[4, 2.5, 1]} intensity={1.4} />
-        <StudioEnvironment intensity={0.22} />
-
-        <Suspense fallback={null}>
-          <Turntable enabled={spin} distance={distance} homing={homing}>
-            {scans ? <Scanned template={template} scans={scans} /> : <PlaceholderCase template={template} />}
-          </Turntable>
-          <Ready onReady={onReady} />
-        </Suspense>
-
-        <OrbitControls makeDefault enablePan minDistance={size * 0.7} maxDistance={size * 3.6} />
+      <Canvas dpr={[1, 2]} camera={{ position: [0, 0, size * zoom], fov: FOV, near: 0.01, far: 50 }}>
+        <Scene template={template} scans={scans} size={size} zoom={zoom} spin={spin} homing={homing} onReady={onReady} />
       </Canvas>
     </div>
   )
