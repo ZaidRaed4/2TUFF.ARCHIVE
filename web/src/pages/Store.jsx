@@ -5,7 +5,7 @@ import Ticker from '../components/Ticker.jsx'
 import BoxButton from '../box/BoxButton.jsx'
 import { FEATURED, NEW_IN, SECTIONS, findSection, neighborSection, platformSlug, sectionPath } from '../data/sections.js'
 import Price from '../components/Price.jsx'
-import { featuredItems, itemPath, itemsInSection, newItems, searchItems } from '../data/items.js'
+import { featuredItems, itemPath, itemPicture, itemsInSection, newItems, searchItems } from '../data/items.js'
 import './store.css'
 
 function Grid({ items, spotlight = false }) {
@@ -85,7 +85,7 @@ function PriceGuide({ query, order }) {
         items.map((item) => (
           <Link key={item.id} to={itemPath(item)} className="guide-row">
             <span className="guide-art">
-              <img src={item.cover} alt="" loading="lazy" />
+              <img src={itemPicture(item)} alt="" loading="lazy" />
             </span>
             <span className="guide-text">
               <span className="guide-name glow-white">{item.title}</span>

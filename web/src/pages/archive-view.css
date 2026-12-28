@@ -105,7 +105,7 @@
   }
 }
 
-.archive-view-stage .art-photo {
+.archive-view-stage > .art-photo {
   max-height: 78vh;
   max-width: 80vw;
 }

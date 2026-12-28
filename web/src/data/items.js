@@ -27,6 +27,7 @@ export const ITEMS = [
     condition: 'Like new',
     model: 'psp-umd-case',
     cover: '/items/psp-daxter/cover.jpg',
+    casePicture: '/items/psp-daxter/case.webp',
     scans: {
       front: '/items/psp-daxter/front.jpg',
       back: '/items/psp-daxter/back.jpg',
@@ -57,6 +58,7 @@ export const ITEMS = [
     condition: 'Excellent',
     model: 'psp-umd-case',
     cover: '/items/psp-gta-lcs/cover.jpg',
+    casePicture: '/items/psp-gta-lcs/case.webp',
     scans: {
       front: '/items/psp-gta-lcs/front.jpg',
       back: '/items/psp-gta-lcs/back.jpg',
@@ -94,6 +96,7 @@ export const ITEMS = [
     conditionNote: "Case doesn't close",
     model: 'psp-umd-case',
     cover: '/items/psp-monster-hunter-3rd/cover.jpg',
+    casePicture: '/items/psp-monster-hunter-3rd/case.webp',
     scans: {
       front: '/items/psp-monster-hunter-3rd/front.jpg',
       back: '/items/psp-monster-hunter-3rd/back.jpg',
@@ -129,6 +132,7 @@ export const ITEMS = [
     condition: 'Excellent',
     model: 'psp-umd-case',
     cover: '/items/psp-beaterator/cover.jpg',
+    casePicture: '/items/psp-beaterator/case.webp',
     scans: {
       front: '/items/psp-beaterator/front.jpg',
       back: '/items/psp-beaterator/back.jpg',
@@ -159,6 +163,7 @@ export const ITEMS = [
     condition: 'Very good',
     model: 'psp-umd-case',
     cover: '/items/psp-nfs-carbon/cover.jpg',
+    casePicture: '/items/psp-nfs-carbon/case.webp',
     scans: {
       front: '/items/psp-nfs-carbon/front.jpg',
       back: '/items/psp-nfs-carbon/back.jpg',
@@ -188,6 +193,7 @@ export const ITEMS = [
     condition: 'Very good',
     model: 'psp-umd-case',
     cover: '/items/psp-wipeout-pure/cover.jpg',
+    casePicture: '/items/psp-wipeout-pure/case.webp',
     scans: {
       front: '/items/psp-wipeout-pure/front.jpg',
       back: '/items/psp-wipeout-pure/back.jpg',
@@ -224,6 +230,7 @@ export const ITEMS = [
     conditionNote: 'Manual missing 2 pages',
     model: 'psp-umd-case',
     cover: '/items/psp-fifa-07/cover.jpg',
+    casePicture: '/items/psp-fifa-07/case.webp',
     scans: {
       front: '/items/psp-fifa-07/front.jpg',
       back: '/items/psp-fifa-07/back.jpg',
@@ -252,6 +259,7 @@ export const ITEMS = [
     includes: 'Case, UMD, manual, 2 leaflets',
     model: 'psp-umd-case',
     cover: '/items/psp-mgs-peace-walker/cover.jpg',
+    casePicture: '/items/psp-mgs-peace-walker/case.webp',
     scans: {
       front: '/items/psp-mgs-peace-walker/front.jpg',
       back: '/items/psp-mgs-peace-walker/back.jpg',
@@ -286,6 +294,7 @@ export const ITEMS = [
     condition: 'Clean',
     model: 'psp-umd-case',
     cover: '/items/psp-tactics-ogre/cover.jpg',
+    casePicture: '/items/psp-tactics-ogre/case.webp',
     scans: {
       front: '/items/psp-tactics-ogre/front.jpg',
       back: '/items/psp-tactics-ogre/back.jpg',
@@ -317,6 +326,7 @@ export const ITEMS = [
     condition: 'Clean',
     model: 'psp-umd-case',
     cover: '/items/psp-ff-type-0/cover.jpg',
+    casePicture: '/items/psp-ff-type-0/case.webp',
     scans: {
       front: '/items/psp-ff-type-0/front.jpg',
       back: '/items/psp-ff-type-0/back.jpg',
@@ -349,6 +359,7 @@ export const ITEMS = [
     condition: 'Clean',
     model: 'psp-umd-case',
     cover: '/items/psp-kh-birth-by-sleep/cover.jpg',
+    casePicture: '/items/psp-kh-birth-by-sleep/case.webp',
     scans: {
       front: '/items/psp-kh-birth-by-sleep/front.jpg',
       back: '/items/psp-kh-birth-by-sleep/back.jpg',
@@ -379,6 +390,7 @@ export const ITEMS = [
     condition: 'Clean',
     model: 'psp-umd-case',
     cover: '/items/psp-crisis-core/cover.jpg',
+    casePicture: '/items/psp-crisis-core/case.webp',
     scans: {
       front: '/items/psp-crisis-core/front.jpg',
       back: '/items/psp-crisis-core/back.jpg',
@@ -407,6 +419,7 @@ export const ITEMS = [
     includes: 'Case, 2 discs, manual, 2 leaflets',
     model: 'ps1-jewel-case-double',
     cover: '/items/ps1-parasite-eve/cover.jpg',
+    casePicture: '/items/ps1-parasite-eve/case.webp',
     scans: {
       front: '/items/ps1-parasite-eve/front.jpg',
       back: '/items/ps1-parasite-eve/back.jpg',
@@ -440,6 +453,7 @@ export const ITEMS = [
     condition: 'Excellent',
     model: 'ps2-dvd-case',
     cover: '/items/ps2-sd-gundam-g-spirits/cover.jpg',
+    casePicture: '/items/ps2-sd-gundam-g-spirits/case.webp',
     scans: {
       front: '/items/ps2-sd-gundam-g-spirits/front.jpg',
       back: '/items/ps2-sd-gundam-g-spirits/back.jpg',
@@ -481,6 +495,7 @@ export const ITEMS = [
     condition: 'Like new',
     model: 'ps2-dvd-case',
     cover: '/items/ps2-resident-evil-4/cover.jpg',
+    casePicture: '/items/ps2-resident-evil-4/case.webp',
     scans: {
       front: '/items/ps2-resident-evil-4/front.jpg',
       back: '/items/ps2-resident-evil-4/back.jpg',
@@ -511,6 +526,7 @@ export const ITEMS = [
     condition: 'Clean',
     model: 'ps2-dvd-case',
     cover: '/items/ps2-lego-star-wars-2/cover.jpg',
+    casePicture: '/items/ps2-lego-star-wars-2/case.webp',
     scans: {
       front: '/items/ps2-lego-star-wars-2/front.jpg',
       back: '/items/ps2-lego-star-wars-2/back.jpg',
@@ -540,6 +556,7 @@ export const ITEMS = [
     condition: 'Clean',
     model: 'ps2-dvd-case',
     cover: '/items/ps2-nba-live-07/cover.jpg',
+    casePicture: '/items/ps2-nba-live-07/case.webp',
     scans: {
       front: '/items/ps2-nba-live-07/front.jpg',
       back: '/items/ps2-nba-live-07/back.jpg',
@@ -570,6 +587,7 @@ export const ITEMS = [
     conditionNote: 'Worn upper right of the cover',
     model: 'ps2-dvd-case',
     cover: '/items/ps2-gta-lcs/cover.jpg',
+    casePicture: '/items/ps2-gta-lcs/case.webp',
     scans: {
       front: '/items/ps2-gta-lcs/front.jpg',
       back: '/items/ps2-gta-lcs/back.jpg',
@@ -599,6 +617,7 @@ export const ITEMS = [
     condition: 'Excellent',
     model: 'ps2-dvd-case',
     cover: '/items/ps2-gta-3/cover.jpg',
+    casePicture: '/items/ps2-gta-3/case.webp',
     scans: {
       front: '/items/ps2-gta-3/front.jpg',
       back: '/items/ps2-gta-3/back.jpg',
@@ -634,6 +653,7 @@ export const ITEMS = [
     includes: 'Case, disc, manual, quick manual, Disney leaflet',
     model: 'ps2-dvd-case',
     cover: '/items/ps2-kingdom-hearts/cover.jpg',
+    casePicture: '/items/ps2-kingdom-hearts/case.webp',
     scans: {
       front: '/items/ps2-kingdom-hearts/front.jpg',
       back: '/items/ps2-kingdom-hearts/back.jpg',
@@ -669,6 +689,7 @@ export const ITEMS = [
     condition: 'Fair',
     model: 'ps3-bluray-case',
     cover: '/items/ps3-sorcery/cover.jpg',
+    casePicture: '/items/ps3-sorcery/case.webp',
     scans: {
       front: '/items/ps3-sorcery/front.jpg',
       back: '/items/ps3-sorcery/back.jpg',
@@ -693,6 +714,7 @@ export const ITEMS = [
     condition: 'Worn',
     model: 'ps3-bluray-case',
     cover: '/items/ps3-uncharted-3-goty/cover.jpg',
+    casePicture: '/items/ps3-uncharted-3-goty/case.webp',
     scans: {
       front: '/items/ps3-uncharted-3-goty/front.jpg',
       back: '/items/ps3-uncharted-3-goty/back.jpg',
@@ -723,6 +745,7 @@ export const ITEMS = [
     condition: 'Clean',
     model: 'psvita-case',
     cover: '/items/psvita-minecraft/cover.jpg',
+    casePicture: '/items/psvita-minecraft/case.webp',
     scans: {
       front: '/items/psvita-minecraft/front.jpg',
       back: '/items/psvita-minecraft/back.jpg',
@@ -857,6 +880,10 @@ export function relatedItems(item, count = 4) {
     .filter((other) => other.id !== item.id && !other.onHold)
     .sort((a, b) => distance(a) - distance(b))
     .slice(0, count)
+}
+
+export function itemPicture(item) {
+  return item.casePicture ?? item.cover
 }
 
 export function itemPath(item) {

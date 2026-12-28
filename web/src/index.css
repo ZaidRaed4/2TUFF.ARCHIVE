@@ -146,6 +146,13 @@ a {
   pointer-events: none;
 }
 
+.viewer-wait .art-photo {
+  max-width: 89%;
+  max-height: var(--wait-height);
+  box-shadow: none;
+  filter: none;
+}
+
 .viewer canvas {
   touch-action: none;
 }

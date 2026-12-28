@@ -2,7 +2,7 @@ import { useEffect } from 'react'
 import { Link } from 'react-router-dom'
 import Choice from '../components/Choice.jsx'
 import Price from '../components/Price.jsx'
-import { itemPath } from '../data/items.js'
+import { itemPath, itemPicture } from '../data/items.js'
 import { SHOP } from '../data/shop.js'
 import { useBox } from './BoxContext.jsx'
 import { cityFee, deliveryCost, itemsTotal, orderMessage } from './order.js'
@@ -72,7 +72,7 @@ export default function BoxSheet() {
             <ul className="boxsheet-items">
               {items.map((item) => (
                 <li key={item.id}>
-                  <img src={item.cover} alt="" />
+                  <img src={itemPicture(item)} alt="" />
                   <Link to={itemPath(item)} className="boxsheet-name" onClick={close}>
                     {item.title}
                     <small>{[item.platform, item.serial].filter(Boolean).join(' • ')}</small>
