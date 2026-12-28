@@ -6,9 +6,10 @@ import './admin.css'
 
 const FILTERS = [
   ['all', 'ALL', () => true],
-  ['sale', 'FOR SALE', (item) => !item.soldOn && !item.onHold],
-  ['hold', 'ON HOLD', (item) => !item.soldOn && item.onHold],
-  ['sold', 'SOLD', (item) => item.soldOn],
+  ['sale', 'FOR SALE', (item) => !item.hidden && !item.soldOn && !item.onHold],
+  ['hold', 'ON HOLD', (item) => !item.hidden && !item.soldOn && item.onHold],
+  ['sold', 'SOLD', (item) => !item.hidden && item.soldOn],
+  ['hidden', 'HIDDEN', (item) => item.hidden],
 ]
 
 const thisMonth = () => new Date().toLocaleDateString('sv').slice(0, 7)
@@ -20,12 +21,13 @@ const STATUSES = [
 ]
 
 const statusOf = (item) => (item.soldOn ? 'sold' : item.onHold ? 'hold' : 'sale')
-const valuesOf = ({ price, condition, conditionNote, onHold, soldOn }) => ({
+const valuesOf = ({ price, condition, conditionNote, onHold, soldOn, hidden }) => ({
   price,
   condition,
   conditionNote: conditionNote ?? null,
   onHold: onHold ?? null,
   soldOn: soldOn ?? null,
+  hidden: hidden ?? null,
 })
 
 async function save(id, fields) {
@@ -50,40 +52,64 @@ async function save(id, fields) {
 }
 
 function ItemCard({ item, busy, onSave }) {
-  const [price, setPrice] = useState(String(item.price))
-  const [condition, setCondition] = useState(item.condition)
+  const [price, setPrice] = useState(String(item.price ?? ''))
+  const [condition, setCondition] = useState(item.condition ?? '')
   const [note, setNote] = useState(item.conditionNote ?? '')
 
   useEffect(() => {
-    setPrice(String(item.price))
-    setCondition(item.condition)
+    setPrice(String(item.price ?? ''))
+    setCondition(item.condition ?? '')
     setNote(item.conditionNote ?? '')
   }, [item.price, item.condition, item.conditionNote])
 
   const amount = Number(price.replace(',', '.'))
   const priceOk = price.trim() !== '' && amount > 0 && amount <= 9999
-  const changed = amount !== item.price || condition !== item.condition || note.trim() !== (item.conditionNote ?? '')
+  const ready = priceOk && condition !== ''
+  const changed = amount !== (item.price ?? 0) || condition !== (item.condition ?? '') || note.trim() !== (item.conditionNote ?? '')
   const status = statusOf(item)
 
   const submit = (event) => {
     event.preventDefault()
-    if (priceOk && changed) onSave(item, { price: amount, condition, conditionNote: note.trim() || null }, 'is updated')
+    if (ready && changed) onSave(item, { price: amount, condition, conditionNote: note.trim() || null }, 'is updated')
   }
 
   return (
-    <li className={`admin-item is-${status}`}>
+    <li className={`admin-item is-${status}${item.hidden ? ' is-hidden' : ''}`}>
       <div className="admin-top">
         <img src={item.cover} alt="" loading="lazy" />
         <div>
           <h2>{item.title}</h2>
           <p>
-            {item.platform}, {item.price} JD, {item.condition}
+            {[item.platform, item.price ? `${item.price} JD` : 'no price', item.condition ?? 'no condition'].join(', ')}
             {item.soldOn && `, sold ${soldLabel(item)}`}
           </p>
-          <a href={itemPath(item)} target="_blank" rel="noreferrer">
-            See it in the store
-          </a>
+          {item.hidden ? (
+            <p className="admin-hidden">Hidden from customers</p>
+          ) : (
+            <a href={itemPath(item)} target="_blank" rel="noreferrer">
+              See it on the site
+            </a>
+          )}
         </div>
+      </div>
+
+      <div className="admin-show" role="group" aria-label={`Show or hide ${item.title}`}>
+        <button
+          type="button"
+          aria-pressed={!item.hidden}
+          disabled={busy}
+          onClick={() => item.hidden && onSave(item, { hidden: null }, 'is showing on the site')}
+        >
+          SHOW
+        </button>
+        <button
+          type="button"
+          aria-pressed={Boolean(item.hidden)}
+          disabled={busy}
+          onClick={() => !item.hidden && onSave(item, { hidden: true }, 'is hidden')}
+        >
+          HIDE
+        </button>
       </div>
 
       <div className="admin-status" role="group" aria-label={`Status of ${item.title}`}>
@@ -93,7 +119,7 @@ function ItemCard({ item, busy, onSave }) {
             type="button"
             className={`is-${key}`}
             aria-pressed={status === key}
-            disabled={busy}
+            disabled={busy || (key !== 'sold' && !item.price)}
             onClick={() => status !== key && onSave(item, fields(), done)}
           >
             {name}
@@ -109,6 +135,7 @@ function ItemCard({ item, busy, onSave }) {
         <label>
           CONDITION
           <select value={condition} onChange={(e) => setCondition(e.target.value)}>
+            {!item.condition && <option value="">Pick one</option>}
             {CONDITIONS.map(([name, meaning]) => (
               <option key={name} value={name}>
                 {name}: {meaning}
@@ -121,8 +148,8 @@ function ItemCard({ item, busy, onSave }) {
           <input value={note} onChange={(e) => setNote(e.target.value)} maxLength={80} placeholder="Light scratches on disc" autoComplete="off" />
         </label>
         {changed && (
-          <button type="submit" className="admin-save" disabled={busy || !priceOk}>
-            {priceOk ? 'SAVE CHANGES' : 'CHECK THE PRICE'}
+          <button type="submit" className="admin-save" disabled={busy || !ready}>
+            {!priceOk ? 'CHECK THE PRICE' : ready ? 'SAVE CHANGES' : 'PICK A CONDITION'}
           </button>
         )}
       </form>

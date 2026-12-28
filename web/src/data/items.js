@@ -9,7 +9,7 @@ export const LABELS = [
   { slug: 'new-in', name: 'New In' },
 ]
 
-// Prices, conditions, holds and sold months changed on the private page win over the values here.
+// Prices, conditions, holds, sold months and hidden items changed on the private page win over the values here.
 export const ITEMS = [
   {
     id: 'psp-daxter',
@@ -512,14 +512,14 @@ export const ITEMS = [
   },
 ]
 
-const written = new Map(ITEMS.map(({ id, price, condition, conditionNote, onHold, soldOn }) => [id, { price, condition, conditionNote, onHold, soldOn }]))
+const written = new Map(ITEMS.map(({ id, price, condition, conditionNote, onHold, soldOn, hidden }) => [id, { price, condition, conditionNote, onHold, soldOn, hidden }]))
 let forSale
 let archived
 
 export function applyChanges(changes) {
   ITEMS.forEach((item) => Object.assign(item, written.get(item.id), changes[item.id]))
-  forSale = ITEMS.filter((item) => !item.soldOn)
-  archived = ITEMS.filter((item) => item.soldOn).sort((a, b) => b.soldOn.localeCompare(a.soldOn))
+  forSale = ITEMS.filter((item) => !item.hidden && !item.soldOn)
+  archived = ITEMS.filter((item) => !item.hidden && item.soldOn).sort((a, b) => b.soldOn.localeCompare(a.soldOn))
 }
 
 applyChanges({})
@@ -567,7 +567,7 @@ export function archivedItems() {
 }
 
 export function findItem(id) {
-  return ITEMS.find((item) => item.id === id)
+  return ITEMS.find((item) => item.id === id && !item.hidden)
 }
 
 function listFor(item) {

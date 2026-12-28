@@ -5,6 +5,7 @@ const CHECKS = {
   condition: (v) => CONDITIONS.some(([name]) => name === v),
   conditionNote: (v) => v === null || (typeof v === 'string' && v.length > 0 && v.length <= 80),
   onHold: (v) => v === null || v === true,
+  hidden: (v) => v === null || v === true,
   soldOn: (v) => v === null || (typeof v === 'string' && /^20\d\d-(0[1-9]|1[0-2])$/.test(v)),
 }
 

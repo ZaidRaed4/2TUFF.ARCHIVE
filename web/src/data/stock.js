@@ -10,7 +10,7 @@ export function showChanges(changes) {
   listeners.forEach((listener) => listener())
 }
 
-// Gets the prices, conditions, holds and sold items set on the private page. If it fails, the store keeps what it has.
+// Gets the prices, conditions, holds, sold and hidden items set on the private page. If it fails, the store keeps what it has.
 export async function refreshStock() {
   try {
     const response = await fetch('/api/stock', { signal: AbortSignal.timeout(2500) })

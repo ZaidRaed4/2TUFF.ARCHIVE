@@ -30,7 +30,7 @@ function itemPage(html, item) {
   const about = [
     [item.platform, item.region].filter(Boolean).join(', '),
     item.includes,
-    `Condition: ${item.condition}`,
+    item.condition && `Condition: ${item.condition}`,
     item.conditionNote,
   ].filter(Boolean)
   const description = `${about.join('. ')}.`
@@ -65,7 +65,7 @@ export default function linkPreview() {
       applyChanges(await liveChanges())
       const html = await readFile(resolve(outDir, 'index.html'), 'utf8')
       await Promise.all(
-        ITEMS.map(async (item) => {
+        ITEMS.filter((item) => !item.hidden).map(async (item) => {
           const file = resolve(outDir, `.${itemPath(item)}.html`)
           await mkdir(dirname(file), { recursive: true })
           await writeFile(file, itemPage(html, item))

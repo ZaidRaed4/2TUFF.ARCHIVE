@@ -19,8 +19,8 @@ export default function ItemTile({ item, spotlight = false }) {
         {item.greatestHits && <GreatestHits />}
         <h3 className="tile-name glow-white">{item.title}</h3>
         <p className="tile-note glow-white">{item.note}</p>
-        <p className="tile-only glow-yellow">{item.soldOn ? `AIRED ${soldLabel(item)} • SOLD FOR` : item.onHold ? 'ON HOLD' : 'ONLY'}</p>
-        <Price amount={item.price} className="tile-price glow-yellow" />
+        <p className="tile-only glow-yellow">{item.soldOn ? `AIRED ${soldLabel(item)}${item.price ? ' • SOLD FOR' : ''}` : item.onHold ? 'ON HOLD' : 'ONLY'}</p>
+        {item.price && <Price amount={item.price} className="tile-price glow-yellow" />}
       </div>
     </Link>
   )

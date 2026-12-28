@@ -123,6 +123,35 @@
   font-size: 15px;
 }
 
+.admin-item.is-hidden {
+  border-style: dashed;
+}
+
+.admin-item.is-hidden .admin-top img {
+  opacity: 0.45;
+}
+
+.admin-top .admin-hidden {
+  padding: 4px 0;
+  color: #b0121a;
+  font-weight: 700;
+}
+
+.admin-show {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  margin-top: 12px;
+}
+
+.admin-show button + button {
+  border-left: 0;
+}
+
+.admin-show button[aria-pressed='true'] {
+  background: var(--blue);
+  color: #fff;
+}
+
 .admin-status {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
