@@ -141,28 +141,6 @@
   font-size: 26px;
 }
 
-.archive-menu-about b,
-.archive-menu-price {
-  margin-right: 16px;
-  color: var(--yellow);
-  font-family: 'Archivo Black', sans-serif;
-  font-size: 29px;
-  font-weight: 400;
-}
-
-.archive-menu .archive-menu-price {
-  display: inline-flex;
-}
-
-.archive-menu-price .price-cents {
-  margin-left: 0.25em;
-  font-size: 1em;
-}
-
-.archive-menu-price .price-cents::after {
-  content: none;
-}
-
 .archive-menu-keys {
   position: absolute;
   z-index: 60;
@@ -225,12 +203,6 @@
 .archive-menu.is-small .archive-menu-about p {
   margin-top: 6px;
   font-size: 17px;
-}
-
-.archive-menu.is-small .archive-menu-about b,
-.archive-menu.is-small .archive-menu-price {
-  margin-right: 8px;
-  font-size: 18px;
 }
 
 .archive-menu.is-small .archive-menu-keys {

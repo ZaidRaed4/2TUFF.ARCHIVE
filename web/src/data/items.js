@@ -850,8 +850,8 @@ export function searchItems(query, order) {
   return found.sort((a, b) => (order === 'desc' ? b.price - a.price : a.price - b.price))
 }
 
-export function archiveMenuItems() {
-  return [...forSale.filter((item) => item.section === 'games'), ...archived].sort((a, b) => a.title.localeCompare(b.title))
+export function archivedItems() {
+  return archived
 }
 
 export function findItem(id) {

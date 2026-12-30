@@ -1,8 +1,8 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Link, Navigate, useNavigate, useSearchParams } from 'react-router-dom'
-import Price from '../components/Price.jsx'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { TEMPLATES } from '../viewer/templates.js'
-import { itemPath, itemPicture, archiveMenuItems } from '../data/items.js'
+import { archivedItems, itemPath, itemPicture } from '../data/items.js'
+import './store.css'
 import './archive.css'
 
 const SYSTEMS = ['PS1', 'PS2', 'PS3', 'PSP', 'PS Vita']
@@ -17,11 +17,6 @@ function caseSize(game) {
 
 function discOf(game) {
   return game.contents?.find((piece) => DISC_KINDS.includes(piece.kind))
-}
-
-function startGame(games) {
-  const forSale = games.filter((game) => !game.soldOn)
-  return (forSale.length ? forSale : games).reduce((best, game) => ((game.price ?? 0) > (best.price ?? 0) ? game : best))
 }
 
 function wrap(index, length) {
@@ -60,7 +55,7 @@ function discSpot({ width: W, height: H, tall }, kind) {
   return { width: size, height: size, left: x - size / 2, top: y - size / 2 }
 }
 
-export default function Archive() {
+function ArchiveMenu({ sold }) {
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const screenRef = useRef(null)
@@ -69,15 +64,14 @@ export default function Archive() {
   const touch = useRef(null)
   const [size, setSize] = useState(null)
 
-  const games = archiveMenuItems()
-  const systems = [...new Set([...SYSTEMS, ...games.map((game) => game.platform)])].filter((name) =>
-    games.some((game) => game.platform === name),
+  const systems = [...new Set([...SYSTEMS, ...sold.map((game) => game.platform)])].filter((name) =>
+    sold.some((game) => game.platform === name),
   )
-  const picked = games.length ? (games.find((game) => game.id === params.get('pick')) ?? startGame(games)) : null
-  const system = picked?.platform
-  const list = games.filter((game) => game.platform === system)
-  const disc = picked && discOf(picked)
-  const [washes, setWashes] = useState(() => (picked ? [{ key: 0, src: itemPicture(picked) }] : []))
+  const games = systems.flatMap((name) => sold.filter((game) => game.platform === name))
+  const picked = games.find((game) => game.id === params.get('pick')) ?? sold[0]
+  const system = picked.platform
+  const disc = discOf(picked)
+  const [washes, setWashes] = useState(() => [{ key: 0, src: itemPicture(picked) }])
 
   const pick = (game) => {
     lastPicked.current[game.platform] = game.id
@@ -89,11 +83,11 @@ export default function Archive() {
     pick(inSystem.find((game) => game.id === lastPicked.current[name]) ?? inSystem[0])
   }
 
-  const open = () => navigate(itemPath(picked), { state: { from: `/archive?pick=${picked.id}` } })
+  const open = () => navigate(itemPath(picked))
 
   const move = (across, down) => {
     if (down) showSystem(systems[wrap(systems.indexOf(system) + down, systems.length)])
-    else pick(list[wrap(list.indexOf(picked) + across, list.length)])
+    else pick(games[wrap(games.indexOf(picked) + across, games.length)])
   }
 
   useLayoutEffect(() => {
@@ -102,7 +96,6 @@ export default function Archive() {
 
   useLayoutEffect(() => {
     const screen = screenRef.current
-    if (!screen) return undefined
     const measure = () => {
       const { clientWidth: width, clientHeight: height } = screen
       setSize({ width, height, tall: width < height * 1.05 })
@@ -114,19 +107,18 @@ export default function Archive() {
   }, [])
 
   useEffect(() => {
-    if (!picked) return
     lastPicked.current[picked.platform] = picked.id
     const src = itemPicture(picked)
     setWashes((shown) => {
       const top = shown[shown.length - 1]
-      return top?.src === src ? shown : [top, { key: (top?.key ?? 0) + 1, src }].filter(Boolean)
+      return top.src === src ? shown : [top, { key: top.key + 1, src }]
     })
-    const index = list.indexOf(picked)
-    ;[list[wrap(index + 1, list.length)], list[wrap(index - 1, list.length)]].forEach((game) => {
+    const index = games.indexOf(picked)
+    ;[games[wrap(index + 1, games.length)], games[wrap(index - 1, games.length)]].forEach((game) => {
       const next = discOf(game)
       if (next) new Image().src = next.src
     })
-  }, [picked?.id])
+  }, [picked.id])
 
   useEffect(() => {
     const onKey = (event) => {
@@ -174,8 +166,6 @@ export default function Archive() {
     }
   }, [])
 
-  if (!picked) return <Navigate to="/store" replace />
-
   const onTouchEnd = (event) => {
     if (!touch.current) return
     const dx = event.changedTouches[0].clientX - touch.current.x
@@ -184,7 +174,7 @@ export default function Archive() {
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1, 0)
   }
 
-  const spots = size && layout(size, list, picked)
+  const spots = size && layout(size, games, picked)
   const small = size && Math.min(size.width, size.height) < 520
 
   return (
@@ -224,7 +214,7 @@ export default function Archive() {
               <img src={disc.src} alt="" />
             </div>
           )}
-          {list.map((game) => (
+          {games.map((game) => (
             <button
               key={game.id}
               type="button"
@@ -241,11 +231,7 @@ export default function Archive() {
 
       <div className="archive-menu-about" aria-live="polite">
         <h1>{picked.title}</h1>
-        <p>
-          {!picked.soldOn &&
-            (picked.onHold ? <b>On hold</b> : <Price amount={picked.price} className="archive-menu-price" />)}
-          {[picked.platform, picked.region, !picked.soldOn && picked.condition].filter(Boolean).join(', ')}
-        </p>
+        <p>{[picked.platform, picked.region].filter(Boolean).join(', ')}</p>
       </div>
 
       <div className="archive-menu-keys">
@@ -267,6 +253,25 @@ export default function Archive() {
           </svg>
           Move
         </span>
+      </div>
+    </div>
+  )
+}
+
+export default function Archive() {
+  const sold = archivedItems()
+  if (sold.length) return <ArchiveMenu sold={sold} />
+
+  return (
+    <div className="page">
+      <header className="store-bar">
+        <Link to="/" className="site-logo glow-yellow">
+          2TUFF
+        </Link>
+      </header>
+      <div className="empty">
+        <p className="empty-title glow-yellow">NOTHING HERE YET</p>
+        <p className="empty-sub glow-white">Sold items will show up here.</p>
       </div>
     </div>
   )
