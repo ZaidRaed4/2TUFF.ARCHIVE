@@ -181,7 +181,7 @@
   opacity: 0.9;
 }
 
-.crt.is-games .crt-osd-time {
+.crt.is-menu .crt-osd-time {
   top: calc(5% - 6px);
   bottom: auto;
   left: auto;
@@ -203,7 +203,7 @@
 }
 
 @media (max-width: 519px), (max-height: 519px) {
-  .crt.is-games .crt-osd-time {
+  .crt.is-menu .crt-osd-time {
     top: 18px;
     font-size: 28px;
   }

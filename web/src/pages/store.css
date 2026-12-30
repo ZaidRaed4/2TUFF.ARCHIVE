@@ -408,17 +408,6 @@
   font-size: 96px;
 }
 
-.archive-title {
-  margin: 0;
-  font-family: 'Archivo Black', sans-serif;
-  font-size: 22px;
-  font-weight: 400;
-}
-
-.archive-grid {
-  padding-bottom: 70px;
-}
-
 .tile-name {
   margin: 10px 0 0;
   font-family: 'Archivo Black', sans-serif;
@@ -742,10 +731,6 @@
 
   .store-grid.is-spotlight .tile-price {
     font-size: 30px;
-  }
-
-  .archive-title {
-    font-size: 16px;
   }
 
   .ticker {

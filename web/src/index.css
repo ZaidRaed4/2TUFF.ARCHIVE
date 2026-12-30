@@ -85,7 +85,7 @@ a {
 
 .landing-link {
   font-family: 'Archivo Black', sans-serif;
-  font-size: clamp(56px, min(10vw, 17vh), 130px);
+  font-size: clamp(56px, 10vw, 130px);
   line-height: 0.95;
   text-decoration: none;
   transition: transform 0.15s;
@@ -101,16 +101,6 @@ a {
 .landing-link:focus-visible {
   transform: scale(1.04);
   outline: none;
-}
-
-@media (max-height: 519px) {
-  .landing-logo {
-    top: 14px;
-  }
-
-  .landing-links {
-    gap: 8px;
-  }
 }
 
 .empty {
