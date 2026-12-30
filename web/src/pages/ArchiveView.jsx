@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
+import Backdrop from '../backdrop/Backdrop.jsx'
 import ManualReader from '../components/ManualReader.jsx'
 import MenuIcon from '../components/MenuIcon.jsx'
 import { PAD, menuClass, useGamepad, useMenuKeys, useMenuSize } from '../components/menuControls.js'
@@ -113,7 +114,7 @@ function Inside({ item }) {
   return (
     <>
       <div ref={screenRef} className={`${menuClass(size)} inside`}>
-        <div className="archive-menu-wash" style={{ backgroundImage: `url(${itemPicture(item)})` }} />
+        <Backdrop item={item} />
         <Link to="/" className="archive-menu-logo">
           2TUFF
         </Link>

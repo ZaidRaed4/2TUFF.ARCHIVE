@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useRef } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import Backdrop from '../backdrop/Backdrop.jsx'
 import MenuIcon from '../components/MenuIcon.jsx'
 import { PAD, menuClass, useGamepad, useMenuKeys, useMenuSize } from '../components/menuControls.js'
 import { TEMPLATES } from '../viewer/templates.js'
@@ -73,7 +74,6 @@ function ArchiveMenu({ sold }) {
   const system = picked.platform
   const list = games.filter((game) => game.platform === system)
   const disc = discOf(picked)
-  const [washes, setWashes] = useState(() => [{ key: 0, src: itemPicture(picked) }])
 
   const pick = (game) => {
     lastPicked.current[game.platform] = game.id
@@ -106,11 +106,6 @@ function ArchiveMenu({ sold }) {
 
   useEffect(() => {
     lastPicked.current[picked.platform] = picked.id
-    const src = itemPicture(picked)
-    setWashes((shown) => {
-      const top = shown[shown.length - 1]
-      return top.src === src ? shown : [top, { key: top.key + 1, src }]
-    })
     const index = games.indexOf(picked)
     ;[games[wrap(index + 1, games.length)], games[wrap(index - 1, games.length)]].forEach((game) => {
       const next = discOf(game)
@@ -137,9 +132,7 @@ function ArchiveMenu({ sold }) {
       }}
       onTouchEnd={onTouchEnd}
     >
-      {washes.map((wash) => (
-        <div key={wash.key} className="archive-menu-wash" style={{ backgroundImage: `url(${wash.src})` }} />
-      ))}
+      <Backdrop item={picked} />
 
       <Link to="/" className="archive-menu-logo">
         2TUFF

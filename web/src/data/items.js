@@ -854,6 +854,10 @@ export function archivedItems() {
   return archived
 }
 
+export function visibleGameIds() {
+  return ITEMS.filter((item) => item.section === 'games' && !item.hidden).map((item) => item.id)
+}
+
 export function findItem(id) {
   return ITEMS.find((item) => item.id === id && !item.hidden)
 }

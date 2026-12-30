@@ -25,15 +25,6 @@
   outline-offset: 4px;
 }
 
-.archive-menu-wash {
-  position: absolute;
-  inset: -40px;
-  background-position: center;
-  background-size: cover;
-  filter: blur(28px) brightness(0.45) saturate(1.1);
-  animation: archive-menu-fade 0.45s;
-}
-
 .archive-menu-logo {
   position: absolute;
   z-index: 60;
@@ -61,7 +52,7 @@
 }
 
 .archive-menu-systems button {
-  color: #c9c9c9;
+  color: #dcdcdc;
 }
 
 .archive-menu-systems button:hover {
@@ -223,12 +214,6 @@
   }
 }
 
-@keyframes archive-menu-fade {
-  from {
-    opacity: 0;
-  }
-}
-
 @keyframes archive-menu-disc-in {
   from {
     transform: translateX(70%);
@@ -242,7 +227,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .archive-menu-wash,
   .archive-menu-disc,
   .archive-menu-disc.is-cd img {
     animation: none;
