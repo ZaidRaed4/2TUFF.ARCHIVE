@@ -1,0 +1,282 @@
+.games {
+  --drop: 3px 4px 0 rgba(0, 0, 0, 0.45);
+  --glide: 0.38s cubic-bezier(0.25, 0.8, 0.3, 1);
+  position: relative;
+  height: 100%;
+  overflow: hidden;
+  background: #111;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.games button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.games :focus-visible {
+  outline: 3px solid var(--yellow);
+  outline-offset: 4px;
+}
+
+.games-wash {
+  position: absolute;
+  inset: -40px;
+  background-position: center;
+  background-size: cover;
+  filter: blur(28px) brightness(0.45) saturate(1.1);
+  animation: games-fade 0.45s;
+}
+
+.games-logo {
+  position: absolute;
+  z-index: 60;
+  top: 5%;
+  left: 5%;
+  color: var(--yellow);
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 26px;
+  text-decoration: none;
+  text-shadow: var(--drop);
+}
+
+.games-systems {
+  position: absolute;
+  z-index: 60;
+  top: 13.5%;
+  left: 5%;
+  display: flex;
+  align-items: baseline;
+  gap: 44px;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 26px;
+  text-shadow: var(--drop);
+  white-space: nowrap;
+}
+
+.games-systems button {
+  color: #c9c9c9;
+}
+
+.games-systems button:hover {
+  color: #fff;
+}
+
+.games-systems .is-on,
+.games-systems .is-on:hover {
+  color: var(--yellow);
+  font-size: 52px;
+}
+
+.games-disc {
+  position: absolute;
+  z-index: 10;
+  filter: drop-shadow(0 14px 26px rgba(0, 0, 0, 0.45));
+  animation: games-disc-in 0.5s cubic-bezier(0.2, 0.8, 0.3, 1);
+  pointer-events: none;
+}
+
+.games-disc img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.games-disc.is-cd img {
+  animation: games-spin 24s linear infinite;
+}
+
+.games-case {
+  position: absolute;
+  z-index: 20;
+  top: 0;
+  left: 0;
+  transform-origin: 0 0;
+  transition: transform var(--glide);
+}
+
+.games-case.is-on {
+  z-index: 30;
+}
+
+.games-case img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: translate 0.15s;
+}
+
+.games-case:not(.is-on):hover img {
+  translate: 0 -5%;
+}
+
+.games-about {
+  position: absolute;
+  z-index: 40;
+  top: 31%;
+  left: 5%;
+  width: 36%;
+}
+
+.games-about h1 {
+  margin: 0;
+  font-family: 'Archivo Black', sans-serif;
+  font-size: clamp(30px, 4vw, 58px);
+  font-weight: 400;
+  line-height: 1.02;
+  text-shadow: var(--drop);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.games-about p {
+  margin: 12px 0 0;
+  font-size: 26px;
+}
+
+.games-about b,
+.games-price {
+  margin-right: 16px;
+  color: var(--yellow);
+  font-family: 'Archivo Black', sans-serif;
+  font-size: 29px;
+  font-weight: 400;
+}
+
+.games .games-price {
+  display: inline-flex;
+}
+
+.games-price .price-cents {
+  margin-left: 0.25em;
+  font-size: 1em;
+}
+
+.games-price .price-cents::after {
+  content: none;
+}
+
+.games-keys {
+  position: absolute;
+  z-index: 60;
+  bottom: 4.5%;
+  left: 5%;
+  display: flex;
+  gap: 44px;
+  font-size: 23px;
+  font-weight: 700;
+}
+
+.games-keys > * {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  text-decoration: none;
+}
+
+.games-keys button:hover,
+.games-keys a:hover {
+  color: var(--yellow);
+}
+
+.games-keys svg {
+  width: 27px;
+  height: 27px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+}
+
+.games.is-tall .games-about {
+  top: 61%;
+  width: 90%;
+}
+
+.games.is-small {
+  --drop: 2px 3px 0 rgba(0, 0, 0, 0.45);
+}
+
+.games.is-small .games-logo {
+  top: 18px;
+  font-size: 22px;
+}
+
+.games.is-small .games-systems {
+  top: 62px;
+  gap: 18px;
+  font-size: 17px;
+}
+
+.games.is-small .games-systems .is-on {
+  font-size: 28px;
+}
+
+.games.is-small .games-about h1 {
+  font-size: 25px;
+}
+
+.games.is-small .games-about p {
+  margin-top: 6px;
+  font-size: 17px;
+}
+
+.games.is-small .games-about b,
+.games.is-small .games-price {
+  margin-right: 8px;
+  font-size: 18px;
+}
+
+.games.is-small .games-keys {
+  bottom: 16px;
+  gap: 20px;
+  font-size: 16px;
+}
+
+.games.is-small .games-keys svg {
+  width: 18px;
+  height: 18px;
+}
+
+@media (hover: none) {
+  .games-keys span {
+    display: none;
+  }
+}
+
+@keyframes games-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+@keyframes games-disc-in {
+  from {
+    transform: translateX(70%);
+  }
+}
+
+@keyframes games-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .games-wash,
+  .games-disc,
+  .games-disc.is-cd img {
+    animation: none;
+  }
+
+  .games-case,
+  .games-case img {
+    transition: none;
+  }
+}

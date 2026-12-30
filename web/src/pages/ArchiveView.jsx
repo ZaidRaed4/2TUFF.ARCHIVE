@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import BoxContents from '../components/BoxContents.jsx'
 import ItemArt from '../components/ItemArt.jsx'
 import LazyViewer from '../viewer/LazyViewer.jsx'
@@ -12,6 +12,7 @@ import './archive-view.css'
 export default function ArchiveView() {
   const { itemId } = useParams()
   const navigate = useNavigate()
+  const { state } = useLocation()
   const boxRef = useRef(null)
   const item = findItem(itemId)
 
@@ -43,8 +44,8 @@ export default function ArchiveView() {
       <div className="archive-view-stage">
         {template ? <LazyViewer key={item.id} item={item} template={template} spin={false} /> : <ItemArt item={item} />}
       </div>
-      <Link to="/archive" className="archive-view-back glow-yellow">
-        &larr; ARCHIVE
+      <Link to={state?.from ?? '/archive'} className="archive-view-back glow-yellow">
+        &larr; {state?.from ? 'BACK' : 'ARCHIVE'}
       </Link>
       <nav className="archive-view-nav glow-yellow">
         {hasSet && (

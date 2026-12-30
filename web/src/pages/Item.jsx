@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react'
-import { Link, Navigate, useNavigate, useParams } from 'react-router-dom'
+import { Link, Navigate, useLocation, useNavigate, useParams } from 'react-router-dom'
 import BoxContents from '../components/BoxContents.jsx'
 import GreatestHits from '../components/GreatestHits.jsx'
 import ItemArt from '../components/ItemArt.jsx'
@@ -18,6 +18,7 @@ import './item.css'
 export default function Item() {
   const { section: slug, itemId } = useParams()
   const navigate = useNavigate()
+  const { state } = useLocation()
   const boxRef = useRef(null)
   const box = useBox()
   const section = findSection(slug)
@@ -143,7 +144,7 @@ export default function Item() {
           </button>
         )}
         <div className="item-links">
-          <Link to={`/store/${section.slug}`}>&larr; BACK</Link>
+          <Link to={state?.from ?? `/store/${section.slug}`}>&larr; BACK</Link>
           {hasNeighbors(item) && (
             <>
               <Link to={itemPath(prev)}>&lsaquo; PREV</Link>

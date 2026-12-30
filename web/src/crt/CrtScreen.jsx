@@ -83,7 +83,7 @@ export default function CrtScreen({ children }) {
   }, [pathname])
 
   return (
-    <div className="crt">
+    <div className={`crt${pathname === '/games' ? ' is-games' : ''}`}>
       <div className="crt-screen">
         <div className="crt-content" ref={contentRef}>
           {children}

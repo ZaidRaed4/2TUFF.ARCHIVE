@@ -854,6 +854,10 @@ export function archivedItems() {
   return archived
 }
 
+export function visibleGames() {
+  return ITEMS.filter((item) => item.section === 'games' && !item.hidden).sort((a, b) => a.title.localeCompare(b.title))
+}
+
 export function findItem(id) {
   return ITEMS.find((item) => item.id === id && !item.hidden)
 }

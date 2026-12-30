@@ -8,6 +8,9 @@ export default function Landing() {
         <Link to="/store" className="landing-link glow-yellow">
           STORE
         </Link>
+        <Link to="/games" className="landing-link glow-white">
+          GAMES
+        </Link>
         <Link to="/archive" className="landing-link glow-white">
           ARCHIVE
         </Link>
