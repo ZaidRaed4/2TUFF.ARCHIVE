@@ -6,6 +6,21 @@
     <title>2TUFF Archive | Retro games, consoles and cards</title>
     <meta name="description" content="Retro games, consoles, handhelds and cards in Jordan. Order on WhatsApp or Instagram." />
     <meta name="theme-color" content="#1733c4" />
+    <script>
+      window.addEventListener(
+        'error',
+        ({ target }) => {
+          if (target.tagName !== 'SCRIPT' && target.rel !== 'stylesheet') return
+          if (!(target.src || target.href).startsWith(`${window.location.origin}/assets/`)) return
+          const last = JSON.parse(sessionStorage.getItem('missed-file') ?? '{"tries":0,"at":0}')
+          const tries = Date.now() - last.at > 60000 ? 1 : last.tries + 1
+          if (tries > 6) return
+          sessionStorage.setItem('missed-file', JSON.stringify({ tries, at: Date.now() }))
+          setTimeout(() => window.location.reload(), tries * 1500)
+        },
+        true,
+      )
+    </script>
     <link rel="icon" type="image/png" href="/favicon.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="preload" href="/api/stock" as="fetch" crossorigin="anonymous" />
