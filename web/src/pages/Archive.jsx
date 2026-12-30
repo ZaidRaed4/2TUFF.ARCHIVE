@@ -1,5 +1,7 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
+import MenuIcon from '../components/MenuIcon.jsx'
+import { PAD, menuClass, useGamepad, useMenuKeys, useMenuSize } from '../components/menuControls.js'
 import { TEMPLATES } from '../viewer/templates.js'
 import { archivedItems, itemPath, itemPicture } from '../data/items.js'
 import './store.css'
@@ -7,7 +9,7 @@ import './archive.css'
 
 const SYSTEMS = ['PS1', 'PS2', 'PS3', 'PSP', 'PS Vita']
 const DISC_KINDS = ['cd', 'disc', 'gamecard']
-const PAD_MOVES = { 12: [0, -1], 13: [0, 1], 14: [-1, 0], 15: [1, 0] }
+const PAD_MOVES = { [PAD.up]: [0, -1], [PAD.down]: [0, 1], [PAD.left]: [-1, 0], [PAD.right]: [1, 0] }
 const KEY_MOVES = { ArrowUp: [0, -1], ArrowDown: [0, 1], ArrowLeft: [-1, 0], ArrowRight: [1, 0] }
 
 function caseSize(game) {
@@ -59,10 +61,9 @@ function ArchiveMenu({ sold }) {
   const navigate = useNavigate()
   const [params, setParams] = useSearchParams()
   const screenRef = useRef(null)
-  const controls = useRef({})
   const lastPicked = useRef({})
   const touch = useRef(null)
-  const [size, setSize] = useState(null)
+  const size = useMenuSize(screenRef)
 
   const systems = [...new Set([...SYSTEMS, ...sold.map((game) => game.platform)])].filter((name) =>
     sold.some((game) => game.platform === name),
@@ -91,21 +92,17 @@ function ArchiveMenu({ sold }) {
     else pick(games[wrap(games.indexOf(picked) + across, games.length)])
   }
 
-  useLayoutEffect(() => {
-    controls.current = { move, open, back: () => navigate('/') }
+  useMenuKeys((key) => {
+    if (KEY_MOVES[key]) move(...KEY_MOVES[key])
+    else if (key === 'Escape') navigate('/')
+    else if (key === 'Enter') open()
   })
 
-  useLayoutEffect(() => {
-    const screen = screenRef.current
-    const measure = () => {
-      const { clientWidth: width, clientHeight: height } = screen
-      setSize({ width, height, tall: width < height * 1.05 })
-    }
-    measure()
-    const observer = new ResizeObserver(measure)
-    observer.observe(screen)
-    return () => observer.disconnect()
-  }, [])
+  useGamepad((button) => {
+    if (PAD_MOVES[button]) move(...PAD_MOVES[button])
+    else if (button === PAD.circle) navigate('/')
+    else if (button === PAD.cross) open()
+  })
 
   useEffect(() => {
     lastPicked.current[picked.platform] = picked.id
@@ -121,52 +118,6 @@ function ArchiveMenu({ sold }) {
     })
   }, [picked.id])
 
-  useEffect(() => {
-    const onKey = (event) => {
-      if (event.altKey || event.ctrlKey || event.metaKey) return
-      if (KEY_MOVES[event.key]) {
-        event.preventDefault()
-        controls.current.move(...KEY_MOVES[event.key])
-      } else if (event.key === 'Escape') {
-        controls.current.back()
-      } else if (event.key === 'Enter' && !event.target.closest?.('a, button')) {
-        controls.current.open()
-      }
-    }
-    window.addEventListener('keydown', onKey)
-    return () => window.removeEventListener('keydown', onKey)
-  }, [])
-
-  useEffect(() => {
-    let timer
-    let held = null
-    const read = () => {
-      const pad = [...navigator.getGamepads()].find(Boolean)
-      if (!pad) return
-      const [x = 0, y = 0] = pad.axes
-      const down = (button) => pad.buttons[button]?.pressed
-      let now = [0, 1, 12, 13, 14, 15].find(down)
-      if (now === undefined) now = x < -0.6 ? 14 : x > 0.6 ? 15 : y < -0.6 ? 12 : y > 0.6 ? 13 : undefined
-      const first = held === null
-      if (now === held) return
-      held = now
-      if (first || now === undefined) return
-      if (now === 0) controls.current.open()
-      else if (now === 1) controls.current.back()
-      else controls.current.move(...PAD_MOVES[now])
-    }
-    const start = () => {
-      clearInterval(timer)
-      timer = setInterval(read, 50)
-    }
-    if (navigator.getGamepads?.().some?.(Boolean)) start()
-    window.addEventListener('gamepadconnected', start)
-    return () => {
-      clearInterval(timer)
-      window.removeEventListener('gamepadconnected', start)
-    }
-  }, [])
-
   const onTouchEnd = (event) => {
     if (!touch.current) return
     const dx = event.changedTouches[0].clientX - touch.current.x
@@ -176,12 +127,11 @@ function ArchiveMenu({ sold }) {
   }
 
   const spots = size && layout(size, list, picked)
-  const small = size && Math.min(size.width, size.height) < 520
 
   return (
     <div
       ref={screenRef}
-      className={`archive-menu${size?.tall ? ' is-tall' : ''}${small ? ' is-small' : ''}`}
+      className={menuClass(size)}
       onTouchStart={(event) => {
         touch.current = { x: event.touches[0].clientX, y: event.touches[0].clientY }
       }}
@@ -237,21 +187,15 @@ function ArchiveMenu({ sold }) {
 
       <div className="archive-menu-keys">
         <button type="button" onClick={open}>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="m4.4 4.4 15.2 15.2m0-15.2L4.4 19.6" />
-          </svg>
+          <MenuIcon name="cross" />
           Look inside
         </button>
         <Link to="/">
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="8.6" />
-          </svg>
+          <MenuIcon name="circle" />
           Back
         </Link>
         <span>
-          <svg viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M9 3h6v6h6v6h-6v6H9v-6H3V9h6z" />
-          </svg>
+          <MenuIcon name="pad" />
           Move
         </span>
       </div>

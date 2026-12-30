@@ -31,7 +31,6 @@ function osdNumber(pathname, search) {
   const params = new URLSearchParams(search)
   if (area === 'store' && (params.get('q') || params.get('price'))) return 'PG'
   if (area === 'store') return findSection(slug)?.number ?? SECTIONS[0].number
-  if (area === 'archive') return slug ? '99' : ''
   if (area === 'about') return 'AV1'
   if (area === 'sell') return 'AV2'
   return ''
@@ -83,7 +82,7 @@ export default function CrtScreen({ children }) {
   }, [pathname])
 
   return (
-    <div className={`crt${pathname === '/archive' ? ' is-menu' : ''}`}>
+    <div className={`crt${pathname.split('/')[1] === 'archive' ? ' is-menu' : ''}`}>
       <div className="crt-screen">
         <div className="crt-content" ref={contentRef}>
           {children}

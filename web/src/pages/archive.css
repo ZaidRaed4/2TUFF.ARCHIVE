@@ -2,6 +2,7 @@
   --drop: 3px 4px 0 rgba(0, 0, 0, 0.45);
   --glide: 0.38s cubic-bezier(0.25, 0.8, 0.3, 1);
   position: relative;
+  isolation: isolate;
   height: 100%;
   overflow: hidden;
   background: #111;

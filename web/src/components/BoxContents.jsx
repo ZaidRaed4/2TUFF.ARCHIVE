@@ -3,7 +3,7 @@ import ManualReader from './ManualReader.jsx'
 
 const TILTS = ['-3deg', '2.5deg', '-1.5deg', '3deg']
 
-const BoxContents = forwardRef(function BoxContents({ item, title = 'YOU GET' }, ref) {
+const BoxContents = forwardRef(function BoxContents({ item }, ref) {
   const [open, setOpen] = useState(null)
   const [reading, setReading] = useState(null)
   const [flipped, setFlipped] = useState(false)
@@ -15,19 +15,16 @@ const BoxContents = forwardRef(function BoxContents({ item, title = 'YOU GET' },
   useEffect(() => {
     if (!open) return undefined
     const onKey = (event) => {
-      if (event.key !== 'Escape') return
-      // Only close the picture. The Archive page also listens for Escape and would leave.
-      event.stopImmediatePropagation()
-      setOpen(null)
+      if (event.key === 'Escape') setOpen(null)
     }
-    window.addEventListener('keydown', onKey, true)
-    return () => window.removeEventListener('keydown', onKey, true)
+    window.addEventListener('keydown', onKey)
+    return () => window.removeEventListener('keydown', onKey)
   }, [open])
 
   return (
     <section className="box" ref={ref}>
       <div className="box-head">
-        <h2 className="box-title">{title}</h2>
+        <h2 className="box-title">YOU GET</h2>
       </div>
       {includes.length > 0 && <p className="box-includes glow-white">{includes.join(' • ')}</p>}
 
