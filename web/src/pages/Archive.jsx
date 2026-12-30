@@ -70,6 +70,7 @@ function ArchiveMenu({ sold }) {
   const games = systems.flatMap((name) => sold.filter((game) => game.platform === name))
   const picked = games.find((game) => game.id === params.get('pick')) ?? sold[0]
   const system = picked.platform
+  const list = games.filter((game) => game.platform === system)
   const disc = discOf(picked)
   const [washes, setWashes] = useState(() => [{ key: 0, src: itemPicture(picked) }])
 
@@ -174,7 +175,7 @@ function ArchiveMenu({ sold }) {
     if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) move(dx < 0 ? 1 : -1, 0)
   }
 
-  const spots = size && layout(size, games, picked)
+  const spots = size && layout(size, list, picked)
   const small = size && Math.min(size.width, size.height) < 520
 
   return (
@@ -214,7 +215,7 @@ function ArchiveMenu({ sold }) {
               <img src={disc.src} alt="" />
             </div>
           )}
-          {games.map((game) => (
+          {list.map((game) => (
             <button
               key={game.id}
               type="button"
